@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#07529a">
     <meta name="description" content="Conheça dados e clima da Venezuela em uma página responsiva.">
+    <meta name="author" content="Beatriz Morles">
     <title>Venezuela — dados e clima</title>
+    <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="estilos/local.css">
     <script src="scripts/local.js" defer></script>
   </head>
@@ -19,11 +21,13 @@
         <picture class="hero-photo">
           <source
             media="(max-width: 47.999rem)"
-            srcset="imagens/venezuela-waterfall-mobile.webp"
+            srcset="imagens/venezuela-waterfall-mobile.webp 272w"
+            sizes="100vw"
             type="image/webp">
           <source
             media="(min-width: 48rem)"
-            srcset="imagens/venezuela-beach-desktop.webp"
+            srcset="imagens/venezuela-beach-desktop.webp 612w"
+            sizes="100vw"
             type="image/webp">
           <img
             src="imagens/venezuela-beach-desktop.webp"
@@ -50,7 +54,7 @@
         <section class="info-panel climate-panel" aria-labelledby="climate-title">
           <div class="climate-heading">
             <h2 id="climate-title">Clima</h2>
-            <img class="weather-icon" src="images/weather.svg" alt="" aria-hidden="true">
+            <img class="weather-icon" src="imagens/weather.svg" alt="" aria-hidden="true">
           </div>
           <p class="weather-location">Mérida, Venezuela <span>· valores estáticos</span></p>
           <dl class="fact-list weather-list">

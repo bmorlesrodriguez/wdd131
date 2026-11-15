@@ -13,12 +13,9 @@ yearElement.textContent = new Date().getFullYear();
 
 const modifiedDate = new Date(document.lastModified);
 const validModifiedDate = Number.isNaN(modifiedDate.getTime()) ? new Date() : modifiedDate;
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  dateStyle: "short",
-  timeStyle: "medium",
-});
-modifiedElement.dateTime = validModifiedDate.toISOString();
-modifiedElement.textContent = dateFormatter.format(validModifiedDate);
+const modifiedTimestamp = validModifiedDate.toISOString();
+modifiedElement.dateTime = modifiedTimestamp;
+modifiedElement.textContent = modifiedTimestamp;
 
 if (temperaturaC <= 10 && velocidadeVentoKmh > 4.8) {
   const sensacaoTermica = calcularSensacaoTermica(temperaturaC, velocidadeVentoKmh);
