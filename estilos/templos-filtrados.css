@@ -2,12 +2,13 @@
   color-scheme: light;
   --dourado: #8a5b08;
   --dourado-dark: #503400;
-  --dourado-soft: #fff2cc;
-  --ink: #2e2618;
-  --muted: #685a3e;
-  --paper: #f5efdf;
-  --shadow: 0 12px 32px rgb(79 54 9 / 13%);
-  --shadow-hover: 0 14px 30px rgb(79 54 9 / 28%);
+  --violeta: #32106b;
+  --ink: #111;
+  --muted: #4a4160;
+  --paper: #fff;
+  --card: #eee;
+  --border: #d0d0d0;
+  --shadow: 0 4px 11px rgb(0 0 0 / 58%);
 }
 
 * { box-sizing: border-box; }
@@ -72,7 +73,6 @@ button, a { font: inherit; }
   color: var(--dourado-dark);
   background: #fff;
 }
-
 a:focus-visible, button:focus-visible {
   outline: 3px solid var(--dourado-dark);
   outline-offset: 3px;
@@ -111,64 +111,62 @@ h1 {
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 24px;
+  gap: 16px;
 }
 .temple-card {
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid #eadfca;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--shadow);
-  animation: reveal .35s ease both;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 14px 15px 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  text-align: center;
 }
-.temple-card figure { margin: 0; }
-.temple-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 11px 11px 0 0;
-  background: var(--dourado-soft);
-  transition: box-shadow .25s ease, transform .25s ease;
-}
-.temple-card img:hover {
-  position: relative;
-  z-index: 1;
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-4px);
-}
-.temple-card figcaption { padding: 15px 18px 10px; }
 .temple-card h2 {
-  margin: 0;
-  color: var(--dourado);
+  margin: 0 0 7px;
+  color: var(--ink);
   font-size: 1.2rem;
+  font-weight: 700;
   line-height: 1.25;
 }
-.temple-location {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: .94rem;
-}
 .temple-details {
-  margin: 0;
-  padding: 0 18px 18px;
+  display: grid;
+  gap: 1px;
+  margin: 0 0 14px;
+  font-size: .76rem;
+  line-height: 1.25;
 }
 .temple-detail-row {
   display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 10px 0 0;
-  font-size: .9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
 }
 .temple-detail-row dt {
-  color: var(--muted);
+  color: var(--violeta);
+  font-size: .68rem;
   font-weight: 700;
+  text-transform: uppercase;
 }
 .temple-detail-row dd {
   margin: 0;
-  text-align: right;
+  color: var(--ink);
+  text-align: left;
+}
+.temple-photo {
+  width: 100%;
+  margin: auto 0 0;
+}
+.temple-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: var(--shadow);
+  background: #ddd;
 }
 .empty-message {
   padding: 32px;
@@ -195,9 +193,8 @@ h1 {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@media (hover: none) {
-  .temple-card img:hover { box-shadow: none; transform: none; }
-}
+.temple-card { animation: reveal .35s ease both; }
+@media (hover: none) { .temple-photo img:hover { box-shadow: var(--shadow); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;

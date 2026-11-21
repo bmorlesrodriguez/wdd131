@@ -33,37 +33,30 @@ function criarCartao(templo) {
   const cartao = document.createElement("article");
   cartao.className = "temple-card";
 
-  const figura = document.createElement("figure");
-  const imagem = document.createElement("img");
-  imagem.src = templo.urlDaImagem;
-  imagem.alt = templo.nomeDoTemplo;
-  imagem.width = 400;
-  imagem.height = 300;
-  imagem.loading = "lazy";
-  imagem.decoding = "async";
-
-  const legenda = document.createElement("figcaption");
   const nome = document.createElement("h2");
   nome.textContent = templo.nomeDoTemplo;
-
-  const localizacao = document.createElement("p");
-  localizacao.className = "temple-location";
-  localizacao.textContent = templo.localizacao;
-
-  legenda.append(nome, localizacao);
-  figura.append(imagem, legenda);
 
   const detalhes = document.createElement("dl");
   detalhes.className = "temple-details";
   detalhes.append(
-    criarDetalhe("Consagração", templo.consagracao),
-    criarDetalhe(
-      "Área total",
-      new Intl.NumberFormat("pt-BR").format(templo.area) + " pés quadrados"
-    )
+    criarDetalhe("Localização:", templo.localizacao),
+    criarDetalhe("Dedicado:", templo.consagracao),
+    criarDetalhe("Tamanho:", templo.area + " sq ft")
   );
 
-  cartao.append(figura, detalhes);
+  const figura = document.createElement("figure");
+  figura.className = "temple-photo";
+
+  const imagem = document.createElement("img");
+  imagem.src = templo.urlDaImagem;
+  imagem.alt = templo.nomeDoTemplo;
+  imagem.width = 400;
+  imagem.height = 250;
+  imagem.loading = "lazy";
+  imagem.decoding = "async";
+  figura.append(imagem);
+
+  cartao.append(nome, detalhes, figura);
   return cartao;
 }
 
@@ -121,9 +114,7 @@ document.querySelector("#current-year").textContent = new Date().getFullYear();
 const modifiedTime = document.querySelector("#last-modified");
 const modified = new Date(document.lastModified);
 if (!Number.isNaN(modified.getTime())) {
-  modifiedTime.dateTime = modified.toISOString();
-  modifiedTime.textContent = new Intl.DateTimeFormat("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short"
-  }).format(modified);
+  const modifiedISO = modified.toISOString();
+  modifiedTime.dateTime = modifiedISO;
+  modifiedTime.textContent = modifiedISO;
 }

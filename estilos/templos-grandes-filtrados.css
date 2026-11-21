@@ -44,10 +44,5 @@
   }
   .intro { padding: 38px 18px 24px; }
   .gallery-section { padding: 8px 18px 38px; }
-  .temple-detail-row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .temple-detail-row dd { text-align: left; }
+
 }

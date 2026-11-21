@@ -74,7 +74,7 @@ const templos = [
       "https://www.churchofjesuschrist.org/imgs/ac0830150e1847c82dcb5fc0c01ecbf94d29af5f/full/1200%2C/0/default"
   },
   {
-    nomeDoTemplo: "Roma Itália",
+    nomeDoTemplo: "Roma, Itália",
     localizacao: "Roma, Itália",
     consagracao: "2019, 10 de março",
     area: 41010,
@@ -83,7 +83,7 @@ const templos = [
   }
 ,
   {
-    nomeDoTemplo: "São Paulo Brazil",
+    nomeDoTemplo: "São Paulo, Brazil",
     localizacao: "São Paulo, Brasil",
     consagracao: "1978, 30 de outubro",
     area: 59246,
@@ -91,7 +91,7 @@ const templos = [
       "https://assets.churchofjesuschrist.org/9e/49/9e49d0f341d5afcd33165fb4bcd2c13158dd23b7/sao_paulo_brazil_temple_lds.jpeg"
   },
   {
-    nomeDoTemplo: "Tokyo Japan",
+    nomeDoTemplo: "Tokyo, Japan",
     localizacao: "Tokyo, Japão",
     consagracao: "1980, 27 de outubro",
     area: 53997,
@@ -99,7 +99,7 @@ const templos = [
       "https://www.churchofjesuschrist.org/imgs/4f1313d912b16ff535921025812d2332ca0f8e99/full/1200%2C/0/default"
   },
   {
-    nomeDoTemplo: "Madrid Spain",
+    nomeDoTemplo: "Madrid, Spain",
     localizacao: "Madrid, Espanha",
     consagracao: "1999, 19 de março",
     area: 45800,
@@ -107,7 +107,7 @@ const templos = [
       "https://www.churchofjesuschrist.org/imgs/8214b00f30ee068b60608c931cabfe2c716573fb/full/1200%2C/0/default"
   },
   {
-    nomeDoTemplo: "Montreal Quebec",
+    nomeDoTemplo: "Montreal, Quebec",
     localizacao: "Longueuil, Quebec, Canadá",
     consagracao: "2000, 4 de junho",
     area: 11550,
@@ -115,7 +115,7 @@ const templos = [
       "https://www.churchofjesuschrist.org/imgs/a37af6daf1c38fc27bc77f904a46a60adbdfe67b/full/1200%2C/0/default"
   },
   {
-    nomeDoTemplo: "Seoul Korea",
+    nomeDoTemplo: "Seoul, Korea",
     localizacao: "Seoul, Coreia do Sul",
     consagracao: "1985, 14 de dezembro",
     area: 28057,
@@ -123,7 +123,7 @@ const templos = [
       "https://www.churchofjesuschrist.org/imgs/3fecf4a56f00806d3ec61c770e157f27156065b0/full/1200%2C/0/default"
   },
   {
-    nomeDoTemplo: "Indianapolis Indiana",
+    nomeDoTemplo: "Indianapolis, Indiana",
     localizacao: "Carmel, Indiana, Estados Unidos",
     consagracao: "2015, 23 de agosto",
     area: 34000,
