@@ -1,0 +1,53 @@
+@media (min-width: 700px) {
+  .gallery { gap: 30px; }
+  .gallery-section { padding-right: 34px; padding-left: 34px; }
+}
+@media (min-width: 1050px) {
+  .gallery { gap: 34px 28px; }
+  .gallery-section { padding-right: 42px; padding-left: 42px; }
+}
+@media (max-width: 920px) {
+  .site-header { flex-wrap: wrap; }
+  .main-nav {
+    flex: 1 1 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 580px) {
+  .site-header {
+    min-height: 70px;
+    padding: 12px 18px;
+  }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    color: #fff;
+    background: transparent;
+    cursor: pointer;
+  }
+  .main-nav {
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .main-nav.is-open { display: flex; }
+  .filter-button {
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+  }
+  .intro { padding: 38px 18px 24px; }
+  .gallery-section { padding: 8px 18px 38px; }
+  .temple-detail-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .temple-detail-row dd { text-align: left; }
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabela 1: Comparação de Recursos da Conta</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #111;
+    }
+
+    body {
+      margin: 24px;
+    }
+
+    .table-wrap {
+      max-width: 590px;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 22px;
+    }
+
+    col.feature-column {
+      width: 31.5%;
+    }
+
+    caption {
+      caption-side: bottom;
+      padding-top: 12px;
+      color: #666;
+      font-size: 23px;
+      text-align: center;
+    }
+
+    .title-row th {
+      height: 67px;
+      background: #000;
+      color: #fff;
+    }
+
+    .title-row .blank-cell {
+      background: #fff;
+    }
+
+    .title-row .table-title {
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .plan-row th {
+      height: 70px;
+      background: #414141;
+      color: #fff;
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .plan-row .blank-cell {
+      background: #fff;
+    }
+
+    tbody tr {
+      height: 42px;
+    }
+
+    /* Listras de zebra nas linhas pares do corpo da tabela. */
+    tbody tr:nth-child(even) {
+      background: #f1f1f1;
+    }
+
+    tbody th {
+      padding: 6px 12px 6px 42px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    tbody td {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .status {
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        margin: 16px;
+      }
+
+      table {
+        font-size: 18px;
+      }
+
+      .title-row th {
+        height: 58px;
+      }
+
+      .title-row .table-title,
+      .plan-row th {
+        font-size: 19px;
+      }
+
+      .plan-row th {
+        height: 58px;
+      }
+
+      tbody th {
+        padding-left: 16px;
+      }
+
+      caption {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="table-wrap">
+    <table>
+      <colgroup>
+        <col class="feature-column">
+        <col>
+        <col>
+        <col>
+      </colgroup>
+      <caption>Tabela 1: Comparação de Recursos da Conta</caption>
+      <thead>
+        <tr class="title-row">
+          <th class="blank-cell" aria-hidden="true"></th>
+          <th class="table-title" colspan="3" scope="colgroup">ACME Wildwest Services</th>
+        </tr>
+        <tr class="plan-row">
+          <th class="blank-cell" aria-hidden="true"></th>
+          <th scope="col">Básico</th>
+          <th scope="col">Premium</th>
+          <th scope="col">Deluxe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Recurso 1</th>
+          <td><span class="status" role="img" aria-label="Incluído">✔️</span></td>
+          <td><span class="status" role="img" aria-label="Incluído">✔️</span></td>
+          <td><span class="status" role="img" aria-label="Incluído">✔️</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Recurso 2</th>
+          <td><span class="status" role="img" aria-label="Não incluído">❌</span></td>
+          <td><span class="status" role="img" aria-label="Incluído">✔️</span></td>
+          <td><span class="status" role="img" aria-label="Incluído">✔️</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Recurso 3</th>
+          <td><span class="status" role="img" aria-label="Não incluído">❌</span></td>
+          <td><span class="status" role="img" aria-label="Não incluído">❌</span></td>
+          <td><span class="status" role="img" aria-label="Incluído">✔️</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
