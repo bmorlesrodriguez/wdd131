@@ -1,14 +1,17 @@
 :root {
   color-scheme: light;
+  --white: #fff;
+  --image-placeholder: #ddd;
+  --overlay: #00000038;
   --dourado: #8a5b08;
   --dourado-dark: #503400;
   --violeta: #32106b;
   --ink: #111;
   --muted: #4a4160;
-  --paper: #fff;
+  --paper: var(--white);
   --card: #eee;
   --border: #d0d0d0;
-  --shadow: 0 4px 11px rgb(0 0 0 / 58%);
+  --shadow: 0 4px 11px #00000094;
 }
 
 * { box-sizing: border-box; }
@@ -41,7 +44,7 @@ button, a { font: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  color: #fff;
+  color: var(--white);
   background: var(--dourado);
 }
 .brand {
@@ -62,16 +65,16 @@ button, a { font: inherit; }
   padding: 10px 15px;
   border: 0;
   border-radius: 999px;
-  color: #fff;
+  color: var(--white);
   background: transparent;
   cursor: pointer;
   text-decoration: none;
   transition: background-color .2s ease, color .2s ease;
 }
-.filter-button:hover { background: rgb(0 0 0 / 22%); }
+.filter-button:hover { background: var(--overlay); }
 .filter-button.is-active {
   color: var(--dourado-dark);
-  background: #fff;
+  background: var(--white);
 }
 a:focus-visible, button:focus-visible {
   outline: 3px solid var(--dourado-dark);
@@ -79,7 +82,7 @@ a:focus-visible, button:focus-visible {
 }
 .site-header a:focus-visible,
 .site-header button:focus-visible,
-.site-footer a:focus-visible { outline-color: #fff; }
+.site-footer a:focus-visible { outline-color: var(--white); }
 
 .menu-toggle { display: none; }
 main { min-height: calc(100vh - 160px); }
@@ -115,6 +118,7 @@ h1 {
 }
 .temple-card {
   min-width: 0;
+  animation: reveal .35s ease both;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -166,7 +170,7 @@ h1 {
   object-fit: cover;
   object-position: center;
   box-shadow: var(--shadow);
-  background: #ddd;
+  background: var(--image-placeholder);
 }
 .empty-message {
   padding: 32px;
@@ -182,7 +186,7 @@ h1 {
 .photo-credit a { color: var(--dourado-dark); }
 .site-footer {
   padding: 18px 16px;
-  color: #fff;
+  color: var(--white);
   background: var(--dourado);
   text-align: center;
 }
@@ -193,7 +197,6 @@ h1 {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.temple-card { animation: reveal .35s ease both; }
 @media (hover: none) { .temple-photo img:hover { box-shadow: var(--shadow); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
