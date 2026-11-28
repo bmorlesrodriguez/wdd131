@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confirmação da avaliação enviada à Spring Blooms.">
+    <meta name="author" content="Rubia Magdalena Francesco">
+    <title>Avaliação Recebida | Spring Blooms</title>
+    <link rel="stylesheet" href="estilos/formulario.css">
+    <script src="scripts/formulario.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="formulario.html" aria-label="Spring Blooms, voltar ao formulário">
+            <span aria-hidden="true">✿</span> Spring <strong>Blooms</strong>
+        </a>
+        <p>Obrigada por fazer parte da comunidade</p>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <p class="eyebrow">Spring Blooms</p>
+            <h1>Formulário de Avaliação</h1>
+        </section>
+
+        <section class="confirmation-card" id="confirmation-state">
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <h2>Avaliação enviada com sucesso!</h2>
+            <p class="confirmation-message">Obrigada por compartilhar sua experiência. Sua opinião ajuda toda a comunidade.</p>
+
+            <dl class="review-summary" id="review-summary">
+                <div><dt>Produto</dt><dd id="summary-product"></dd></div>
+                <div><dt>Classificação</dt><dd id="summary-rating"></dd></div>
+                <div><dt>Data de instalação</dt><dd id="summary-date"></dd></div>
+                <div><dt>Recursos úteis</dt><dd id="summary-features"></dd></div>
+                <div><dt>Avaliação escrita</dt><dd id="summary-review"></dd></div>
+                <div><dt>Seu nome</dt><dd id="summary-name"></dd></div>
+            </dl>
+
+            <p class="review-count" id="review-count" aria-live="polite"></p>
+            <a class="secondary-link" href="formulario.html">Enviar outra avaliação</a>
+        </section>
+
+        <section class="confirmation-card" id="missing-review" hidden>
+            <span class="success-mark" aria-hidden="true">✿</span>
+            <h2>Nenhuma avaliação encontrada</h2>
+            <p class="confirmation-message">Preencha os campos obrigatórios para enviar sua avaliação.</p>
+            <a class="secondary-link" href="formulario.html">Ir para o formulário</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© <span id="copyright-year"></span> 🌸 Rubia Magdalena Francesco 🌸</p>
+        <p>Madagascar</p>
+        <p>Última modificação: <time id="last-modified"></time></p>
+    </footer>
+</body>
+</html>

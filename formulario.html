@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação do Produto | Spring Blooms</title>
+<link rel="stylesheet" href="estilos/formulario.css">
+<script src="scripts/formulario.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="formulario.html"><span aria-hidden="true">✿</span> Spring <strong>Blooms</strong></a>
+<p>Sua experiência faz a diferença</p>
+</header>
+<main class="page-shell">
+<section class="intro"><p class="eyebrow">Conte para a comunidade</p><h1>Avaliação do Produto</h1><p>Seu feedback ajuda outras pessoas a encontrar o produto ideal.</p></section>
+<form class="review-form" action="avaliacao.html" method="get">
+<div class="form-field"><label for="produto">Nome do Produto <span class="required-mark" aria-hidden="true">*</span></label><select id="produto" name="produto" required><option value="" disabled selected>Selecione um Produto...</option></select></div>
+<fieldset><legend>Classificação Geral <span class="required-mark" aria-hidden="true">*</span></legend><div class="rating-options">
+<label class="rating-choice" for="classificacao-1"><span aria-hidden="true">☆</span><input id="classificacao-1" name="classificacao" type="radio" value="1" aria-label="1 estrela" required></label>
+<label class="rating-choice" for="classificacao-2"><span aria-hidden="true">☆☆</span><input id="classificacao-2" name="classificacao" type="radio" value="2" aria-label="2 estrelas" required></label>
+<label class="rating-choice" for="classificacao-3"><span aria-hidden="true">☆☆☆</span><input id="classificacao-3" name="classificacao" type="radio" value="3" aria-label="3 estrelas" required></label>
+<label class="rating-choice" for="classificacao-4"><span aria-hidden="true">☆☆☆☆</span><input id="classificacao-4" name="classificacao" type="radio" value="4" aria-label="4 estrelas" required></label>
+<label class="rating-choice" for="classificacao-5"><span aria-hidden="true">☆☆☆☆☆</span><input id="classificacao-5" name="classificacao" type="radio" value="5" aria-label="5 estrelas" required></label>
+</div></fieldset>
+<div class="form-field"><label for="instalacao">Data de Instalação <span class="required-mark" aria-hidden="true">*</span></label><input id="instalacao" name="instalacao" type="date" required></div>
+<fieldset><legend>Quais recursos você achou úteis no produto?</legend><p class="field-hint">Marque todos os que se aplicam.</p><div class="checkbox-list">
+<label for="durabilidade"><input id="durabilidade" name="recursos" type="checkbox" value="Durabilidade"> Durabilidade</label>
+<label for="facilidade"><input id="facilidade" name="recursos" type="checkbox" value="Facilidade de uso"> Facilidade de uso</label>
+<label for="desempenho"><input id="desempenho" name="recursos" type="checkbox" value="Desempenho"> Desempenho</label>
+<label for="design"><input id="design" name="recursos" type="checkbox" value="Design"> Design</label>
+</div></fieldset>
+<div class="form-field"><label for="avaliacao">Avaliação Escrita <span class="optional-mark">(opcional)</span></label><textarea id="avaliacao" name="avaliacao" rows="5"></textarea></div>
+<div class="form-field"><label for="usuario">Seu Nome <span class="optional-mark">(opcional)</span></label><input id="usuario" name="usuario" type="text" autocomplete="name"></div>
+<p class="form-note"><span class="required-mark" aria-hidden="true">*</span> Campos obrigatórios</p>
+<input class="submit-button" type="submit" value="Publicar Avaliação">
+</form></main>
+<footer class="site-footer"><p>© <span id="copyright-year"></span> 🌸 Rubia Magdalena Francesco 🌸</p><p>Madagascar</p><p>Última modificação: <time id="last-modified"></time></p></footer>
+</body></html>
