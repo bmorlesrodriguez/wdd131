@@ -50,10 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const dataModificacao = new Date(document.lastModified);
     const dataValida = Number.isNaN(dataModificacao.getTime()) ? new Date() : dataModificacao;
     ultimaModificacao.dateTime = dataValida.toISOString();
-    ultimaModificacao.textContent = dataValida.toLocaleString("pt-BR", {
-      dateStyle: "short",
-      timeStyle: "short"
-    });
+    ultimaModificacao.textContent = dataValida.toISOString();
   }
 
   const resumo = document.querySelector("#review-summary");
@@ -104,3 +101,5 @@ document.addEventListener("DOMContentLoaded", () => {
     ? "Obrigada por compartilhar sua avaliação!"
     : "Você já concluiu " + totalAvaliacoes + " " + (totalAvaliacoes === 1 ? "avaliação" : "avaliações") + ".";
 });
+
+
