@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Planejamento do Studex, uma plataforma de planejamento e produtividade acadêmica para estudantes universitários on-line.">
-    <meta name="theme-color" content="#EEF3EE">
+    <meta name="theme-color" content="#C7F9CC">
     <title>Planejamento do site | Studex</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PLANO DO PROJETO • WDD 131</p>
         <h1 id="titulo-principal">Uma rotina acadêmica<br><span>com mais clareza.</span></h1>
         <p class="hero-copy">Documento de planejamento do Studex: uma plataforma digital para organizar disciplinas, prazos e sessões de estudo em um só lugar.</p>
-        <div class="hero-tags" aria-label="Público e foco do projeto">
+        <div class="hero-tags" role="group" aria-label="Público e foco do projeto">
           <span>Estudantes universitários</span>
           <span>Estudo on-line</span>
           <span>Planejamento e foco</span>
@@ -151,20 +151,20 @@
           <section class="plan-section" id="design" aria-labelledby="design-titulo">
             <p class="section-index">06 / LINGUAGEM VISUAL</p>
             <h2 id="design-titulo">Esquema de cores</h2>
-            <p class="section-intro">A paleta combina fundos claros, tons de sálvia e acentos discretos para criar uma interface calma, organizada e confortável durante o estudo.</p>
+            <p class="section-intro">A paleta Cool Waters combina azul profundo, turquesa e verdes mentolados. Os tons escuros identificam títulos, links e informações; os tons claros marcam áreas de destaque e os wireframes.</p>
             <div class="panel table-wrap">
               <table class="palette-table">
                 <thead><tr><th scope="col">Cor</th><th scope="col">Amostra</th><th scope="col">Aplicação</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Sálvia muito claro<br><code>#EEF3EE</code></th><td><span class="swatch swatch-page" role="img" aria-label="Amostra sálvia muito claro"></span></td><td>Fundo principal e áreas de navegação.</td></tr>
-                  <tr><th scope="row">Branco<br><code>#FFFFFF</code></th><td><span class="swatch swatch-white" role="img" aria-label="Amostra branco"></span></td><td>Cartões e painéis de conteúdo.</td></tr>
-                  <tr><th scope="row">Verde-carvão<br><code>#24352D</code></th><td><span class="swatch swatch-text" role="img" aria-label="Amostra verde-carvão"></span></td><td>Títulos e texto principal.</td></tr>
-                  <tr><th scope="row">Verde-sálvia<br><code>#315F4B</code></th><td><span class="swatch swatch-sage" role="img" aria-label="Amostra verde-sálvia"></span></td><td>Links, botões principais, progresso e destaques pontuais.</td></tr>
-                  <tr><th scope="row">Lavanda suave<br><code>#554D78</code></th><td><span class="swatch swatch-lavender" role="img" aria-label="Amostra lavanda suave"></span></td><td>Categorias e acentos secundários sobre cartões claros.</td></tr>
-                  <tr><th scope="row">Sálvia média<br><code>#43564B</code></th><td><span class="swatch swatch-copy" role="img" aria-label="Amostra sálvia média"></span></td><td>Parágrafos auxiliares e informações de apoio.</td></tr>
+                  <tr><th scope="row">Azul profundo<br><code>#22577A</code></th><td><span class="swatch swatch-deep-blue" role="img" aria-label="Amostra azul profundo"></span></td><td>Títulos, textos, links e elementos principais da marca.</td></tr>
+                  <tr><th scope="row">Turquesa<br><code>#38A3A5</code></th><td><span class="swatch swatch-turquoise" role="img" aria-label="Amostra turquesa"></span></td><td>Bordas de destaque, divisores e detalhes dos wireframes.</td></tr>
+                  <tr><th scope="row">Verde-água<br><code>#57CC99</code></th><td><span class="swatch swatch-sea-green" role="img" aria-label="Amostra verde-água"></span></td><td>Indicador de status e ênfase visual do progresso.</td></tr>
+                  <tr><th scope="row">Menta clara<br><code>#80ED99</code></th><td><span class="swatch swatch-light-mint" role="img" aria-label="Amostra menta clara"></span></td><td>Bordas suaves de ícones e blocos informativos.</td></tr>
+                  <tr><th scope="row">Menta pálida<br><code>#C7F9CC</code></th><td><span class="swatch swatch-pale-mint" role="img" aria-label="Amostra menta pálida"></span></td><td>Cor de destaque do navegador, etiquetas e fundo dos wireframes.</td></tr>
+                  <tr><th scope="row">Branco<br><code>#FFFFFF</code></th><td><span class="swatch swatch-white" role="img" aria-label="Amostra branco"></span></td><td>Painéis e cartões, para manter o conteúdo legível.</td></tr>
                 </tbody>
               </table>
-              <p class="contrast-note"><strong>Verificação de contraste:</strong> texto principal (#24352D) sobre fundo claro (#EEF3EE) = 11,52:1; texto auxiliar (#43564B) sobre o fundo = 7,00:1; verde-sálvia (#315F4B) sobre o fundo = 6,51:1; lavanda suave (#554D78) sobre branco = 7,72:1. As combinações indicadas superam 4,5:1 para texto normal.</p>
+              <p class="contrast-note"><strong>Verificação de contraste:</strong> o azul profundo (#22577A) tem contraste de 7,41:1 sobre o fundo claro (#F6FBFA) e 6,58:1 sobre a menta pálida (#C7F9CC). Turquesa e verdes são reservados a detalhes gráficos e fundos de blocos, sem texto pequeno sobre essas cores.</p>
             </div>
           </section>
 
@@ -173,12 +173,12 @@
             <h2 id="tipografia-titulo">Tipografia</h2>
             <div class="type-grid">
               <article class="panel type-sample heading-sample">
-                <span class="scenario-number">TÍTULOS • LORA</span>
+                <h3 class="scenario-number">TÍTULOS • LORA</h3>
                 <p class="sample-heading">Planeje com<br>mais clareza.</p>
                 <p>Lora, pesos 500–700. Usada em títulos e destaques para uma leitura acolhedora.</p>
               </article>
               <article class="panel type-sample body-sample">
-                <span class="scenario-number">CORPO • DM SANS</span>
+                <h3 class="scenario-number">CORPO • DM SANS</h3>
                 <p class="sample-body">Organize suas disciplinas, acompanhe prazos e reserve tempo para estudar.</p>
                 <p>DM Sans, pesos 400–700. Usada em parágrafos, navegação, formulários, botões e informações da interface.</p>
               </article>
@@ -240,7 +240,7 @@
                 <li><span class="check" aria-hidden="true">✓</span><span><strong>SEO básico:</strong> título descritivo, idioma definido e meta descrição presente.</span></li>
                 <li><span class="check" aria-hidden="true">✓</span><span><strong>Desempenho:</strong> sem JavaScript ou imagens externas nesta página; as fontes web são o único recurso externo e têm fontes de fallback.</span></li>
               </ul>
-              <p class="review-limit"><strong>Escopo da verificação:</strong> a página foi aberta no Chrome; foram conferidos a árvore de acessibilidade, o título, o idioma, a hierarquia de títulos, os IDs e os links internos. O contraste foi calculado para as combinações listadas. O relatório automatizado Lighthouse e a validação pelo Nu HTML Checker não foram executados nesta sessão; portanto, não há pontuação automática de desempenho, acessibilidade, boas práticas ou SEO atribuída a esta página.</p>
+              <p class="review-limit"><strong>Escopo da verificação:</strong> o Nu HTML Checker não reportou erros nem avisos nesta revisão. O Jigsaw CSS Validator retornou uma exceção do servidor, inclusive para um CSS mínimo, então a folha de estilos ainda precisa ser verificada nesse serviço. O relatório automatizado Lighthouse não foi executado; portanto, não há pontuação automática de desempenho, acessibilidade, boas práticas ou SEO atribuída a esta página.</p>
             </div>
           </section>
 
