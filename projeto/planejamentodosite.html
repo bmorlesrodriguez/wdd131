@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planejamento do Studex, uma plataforma de planejamento e produtividade acadêmica para estudantes universitários on-line.">
+    <meta name="theme-color" content="#EEF3EE">
+    <title>Planejamento do site | Studex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="planejamentodosite.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Studex — início do planejamento">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>studex<span class="brand-period">.</span></span>
+      </a>
+      <nav aria-label="Navegação do documento">
+        <a href="#identidade">Identidade</a>
+        <a href="#publico">Público</a>
+        <a href="#design">Design</a>
+        <a href="#wireframes">Wireframes</a>
+        <a href="#implementacao">Requisitos</a>
+        <a href="#avaliacao">Avaliação</a>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PLANO DO PROJETO • WDD 131</p>
+        <h1 id="titulo-principal">Uma rotina acadêmica<br><span>com mais clareza.</span></h1>
+        <p class="hero-copy">Documento de planejamento do Studex: uma plataforma digital para organizar disciplinas, prazos e sessões de estudo em um só lugar.</p>
+        <div class="hero-tags" aria-label="Público e foco do projeto">
+          <span>Estudantes universitários</span>
+          <span>Estudo on-line</span>
+          <span>Planejamento e foco</span>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <aside class="side-note" aria-label="Resumo do projeto">
+          <span class="side-label">PROJETO</span>
+          <strong>Studex</strong>
+          <span>Plano do site</span>
+          <span class="side-rule"></span>
+          <span class="side-label">PASTA DO PROJETO</span>
+          <code>wdd131/projeto</code>
+          <span class="side-label">TECNOLOGIAS</span>
+          <span>HTML · CSS · JavaScript</span>
+          <span class="side-label">ESTILO</span>
+          <span>Calmo, claro e responsivo</span>
+        </aside>
+
+        <div class="sections">
+          <section class="plan-section" id="identidade" aria-labelledby="identidade-titulo">
+            <p class="section-index">01 / IDENTIDADE</p>
+            <h2 id="identidade-titulo">Nome do site</h2>
+            <div class="panel identity-panel">
+              <div class="identity-lockup" role="img" aria-label="Logotipo Studex: a letra S ao lado do nome Studex.">
+                <span class="brand-mark large" aria-hidden="true">S</span>
+                <span class="identity-name">studex<span class="brand-period">.</span></span>
+              </div>
+              <div>
+                <h3>Studex</h3>
+                <p>O nome une a ideia de estudo a um espaço organizado para a vida acadêmica. É curto, fácil de lembrar e combina com uma plataforma contemporânea e acolhedora. O símbolo “S” forma o logotipo e pode ser usado sozinho em ícones e telas menores.</p>
+                <p class="domain-note"><strong>Domínio sugerido:</strong> studex.app <span>(disponibilidade não verificada)</span></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="plan-section" id="finalidade" aria-labelledby="finalidade-titulo">
+            <p class="section-index">02 / PROPÓSITO</p>
+            <h2 id="finalidade-titulo">Finalidade do site</h2>
+            <div class="panel">
+              <p>O Studex será uma plataforma de planejamento e produtividade acadêmica para estudantes universitários, especialmente para quem estuda on-line e concilia os estudos com trabalho, família e outras responsabilidades. O site ajudará cada estudante a organizar disciplinas, registrar atividades, acompanhar prazos e montar uma rotina de estudos personalizada.</p>
+              <ul class="feature-list">
+                <li><span class="feature-icon" aria-hidden="true">01</span><span><strong>Painel de tarefas</strong><br>Prioridades, atividades pendentes e próximas entregas.</span></li>
+                <li><span class="feature-icon" aria-hidden="true">02</span><span><strong>Calendário acadêmico</strong><br>Visão semanal de prazos, aulas e sessões planejadas.</span></li>
+                <li><span class="feature-icon" aria-hidden="true">03</span><span><strong>Organizador de disciplinas</strong><br>Atividades agrupadas por matéria e etapa.</span></li>
+                <li><span class="feature-icon" aria-hidden="true">04</span><span><strong>Foco e progresso</strong><br>Temporizador de concentração e indicadores de metas concluídas.</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="plan-section" id="publico" aria-labelledby="publico-titulo">
+            <p class="section-index">03 / PÚBLICO</p>
+            <h2 id="publico-titulo">Público e cenários</h2>
+            <p class="section-intro">As perguntas abaixo representam situações que estudantes on-line podem ter ao planejar a semana.</p>
+            <div class="scenario-grid">
+              <article class="panel scenario-card">
+                <span class="scenario-number">CENÁRIO 01</span>
+                <h3>“O que preciso entregar primeiro?”</h3>
+                <p>O painel destaca as tarefas próximas do prazo e permite consultar os detalhes de cada atividade.</p>
+              </article>
+              <article class="panel scenario-card">
+                <span class="scenario-number">CENÁRIO 02</span>
+                <h3>“Como organizo as atividades de cada disciplina?”</h3>
+                <p>O organizador reúne matérias, atividades e datas em uma estrutura fácil de acompanhar.</p>
+              </article>
+              <article class="panel scenario-card">
+                <span class="scenario-number">CENÁRIO 03</span>
+                <h3>“Como encaixo os estudos na minha semana de trabalho?”</h3>
+                <p>O cronograma personalizado ajuda a distribuir sessões de estudo nos horários disponíveis.</p>
+              </article>
+              <article class="panel scenario-card">
+                <span class="scenario-number">CENÁRIO 04</span>
+                <h3>“Estou avançando nas minhas metas?”</h3>
+                <p>Indicadores de progresso e o histórico de sessões mostram o que já foi concluído.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="plan-section" id="mapa" aria-labelledby="mapa-titulo">
+            <p class="section-index">04 / ORGANIZAÇÃO</p>
+            <h2 id="mapa-titulo">Páginas planejadas</h2>
+            <div class="panel table-wrap">
+              <table>
+                <thead>
+                  <tr><th scope="col">Página</th><th scope="col">Conteúdo principal</th><th scope="col">Ação do estudante</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Painel</th><td>Resumo semanal, progresso e tarefas próximas</td><td>Identificar prioridades</td></tr>
+                  <tr><th scope="row">Disciplinas</th><td>Matérias e atividades acadêmicas</td><td>Registrar e organizar tarefas</td></tr>
+                  <tr><th scope="row">Planejamento</th><td>Calendário, cronograma e temporizador</td><td>Agendar sessões e acompanhar metas</td></tr>
+                  <tr><th scope="row">Referências</th><td>Créditos de conteúdo e recursos consultados</td><td>Consultar fontes do projeto</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="plan-section" id="implementacao" aria-labelledby="implementacao-titulo">
+            <p class="section-index">05 / PRÓXIMAS ETAPAS</p>
+            <h2 id="implementacao-titulo">Diretrizes para a versão final</h2>
+            <div class="panel">
+              <p>O documento planeja o site; estes pontos orientarão a implementação futura do Studex conforme os requisitos do projeto:</p>
+              <ul class="implementation-list">
+                <li><strong>Navegação:</strong> desenvolver as páginas Painel, Disciplinas e Planejamento com navegação e identidade visual consistentes, além da página de Referências.</li>
+                <li><strong>Formulário:</strong> permitir o registro de uma atividade com disciplina, título, data de entrega, prioridade e estimativa de duração; os campos terão rótulos e validação apropriados.</li>
+                <li><strong>JavaScript:</strong> representar disciplinas e atividades com objetos e arrays; usar funções, eventos, condicionais e métodos de array para atualizar tarefas, calendário e indicadores no DOM.</li>
+                <li><strong>Persistência:</strong> salvar as atividades do estudante em <code>localStorage</code> e renderizar o conteúdo com template literals.</li>
+                <li><strong>Imagens e créditos:</strong> priorizar recursos visuais leves em CSS ou SVG. Se imagens forem incluídas, serão otimizadas e carregadas sob demanda; fontes externas e créditos serão identificados.</li>
+                <li><strong>Revisão técnica:</strong> conferir erros no console, contraste, acessibilidade, boas práticas, SEO e desempenho nas visualizações móvel e desktop.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="plan-section" id="design" aria-labelledby="design-titulo">
+            <p class="section-index">06 / LINGUAGEM VISUAL</p>
+            <h2 id="design-titulo">Esquema de cores</h2>
+            <p class="section-intro">A paleta combina fundos claros, tons de sálvia e acentos discretos para criar uma interface calma, organizada e confortável durante o estudo.</p>
+            <div class="panel table-wrap">
+              <table class="palette-table">
+                <thead><tr><th scope="col">Cor</th><th scope="col">Amostra</th><th scope="col">Aplicação</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Sálvia muito claro<br><code>#EEF3EE</code></th><td><span class="swatch swatch-page" role="img" aria-label="Amostra sálvia muito claro"></span></td><td>Fundo principal e áreas de navegação.</td></tr>
+                  <tr><th scope="row">Branco<br><code>#FFFFFF</code></th><td><span class="swatch swatch-white" role="img" aria-label="Amostra branco"></span></td><td>Cartões e painéis de conteúdo.</td></tr>
+                  <tr><th scope="row">Verde-carvão<br><code>#24352D</code></th><td><span class="swatch swatch-text" role="img" aria-label="Amostra verde-carvão"></span></td><td>Títulos e texto principal.</td></tr>
+                  <tr><th scope="row">Verde-sálvia<br><code>#315F4B</code></th><td><span class="swatch swatch-sage" role="img" aria-label="Amostra verde-sálvia"></span></td><td>Links, botões principais, progresso e destaques pontuais.</td></tr>
+                  <tr><th scope="row">Lavanda suave<br><code>#554D78</code></th><td><span class="swatch swatch-lavender" role="img" aria-label="Amostra lavanda suave"></span></td><td>Categorias e acentos secundários sobre cartões claros.</td></tr>
+                  <tr><th scope="row">Sálvia média<br><code>#43564B</code></th><td><span class="swatch swatch-copy" role="img" aria-label="Amostra sálvia média"></span></td><td>Parágrafos auxiliares e informações de apoio.</td></tr>
+                </tbody>
+              </table>
+              <p class="contrast-note"><strong>Verificação de contraste:</strong> texto principal (#24352D) sobre fundo claro (#EEF3EE) = 11,52:1; texto auxiliar (#43564B) sobre o fundo = 7,00:1; verde-sálvia (#315F4B) sobre o fundo = 6,51:1; lavanda suave (#554D78) sobre branco = 7,72:1. As combinações indicadas superam 4,5:1 para texto normal.</p>
+            </div>
+          </section>
+
+          <section class="plan-section" id="tipografia" aria-labelledby="tipografia-titulo">
+            <p class="section-index">07 / TIPOGRAFIA</p>
+            <h2 id="tipografia-titulo">Tipografia</h2>
+            <div class="type-grid">
+              <article class="panel type-sample heading-sample">
+                <span class="scenario-number">TÍTULOS • LORA</span>
+                <p class="sample-heading">Planeje com<br>mais clareza.</p>
+                <p>Lora, pesos 500–700. Usada em títulos e destaques para uma leitura acolhedora.</p>
+              </article>
+              <article class="panel type-sample body-sample">
+                <span class="scenario-number">CORPO • DM SANS</span>
+                <p class="sample-body">Organize suas disciplinas, acompanhe prazos e reserve tempo para estudar.</p>
+                <p>DM Sans, pesos 400–700. Usada em parágrafos, navegação, formulários, botões e informações da interface.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="plan-section" id="wireframes" aria-labelledby="wireframes-titulo">
+            <p class="section-index">08 / ESTRUTURA DA PÁGINA INICIAL</p>
+            <h2 id="wireframes-titulo">Wireframes</h2>
+            <p class="section-intro">Os blocos representam conteúdo e hierarquia. A página inicial prioriza a próxima ação e adapta a disposição dos módulos ao tamanho da tela.</p>
+
+            <figure class="wireframe-figure">
+              <figcaption><span>VISUALIZAÇÃO MÓVEL</span><span>Empilhamento em uma coluna</span></figcaption>
+              <div class="wireframe mobile-wireframe" role="img" aria-label="Wireframe móvel da página inicial do Studex">
+                <div class="wf-box wf-header"><span class="wf-symbol">S</span><span>Logo Studex</span><span class="wf-menu">☰</span></div>
+                <div class="wf-box wf-welcome">Saudação + resumo da semana</div>
+                <div class="wf-box wf-progress">Progresso semanal / metas</div>
+                <div class="wf-box wf-tasks">Tarefas prioritárias<br><small>Lista + prazos</small></div>
+                <div class="wf-box wf-calendar">Calendário acadêmico</div>
+                <div class="wf-box wf-subjects">Disciplinas<br><small>Cartões resumidos</small></div>
+                <div class="wf-box wf-focus">Temporizador de foco</div>
+                <div class="wf-box wf-footer">Navegação + referências</div>
+              </div>
+            </figure>
+
+            <figure class="wireframe-figure desktop-figure">
+              <figcaption><span>VISUALIZAÇÃO DESKTOP</span><span>Conteúdo em duas colunas</span></figcaption>
+              <div class="wireframe desktop-wireframe" role="img" aria-label="Wireframe desktop da página inicial do Studex">
+                <div class="wf-box wf-header"><span class="wf-symbol">S</span><span>Logo Studex</span><span class="wf-nav">Painel　 Disciplinas　 Planejamento　 Perfil</span></div>
+                <div class="wf-box wf-welcome">Saudação + resumo da semana</div>
+                <div class="wf-box wf-progress">Progresso semanal / metas</div>
+                <div class="wf-box wf-tasks">Tarefas prioritárias<br><small>Lista + prazos</small></div>
+                <div class="wf-box wf-calendar">Calendário acadêmico<br><small>Próximos eventos</small></div>
+                <div class="wf-box wf-subjects">Disciplinas<br><small>Atividades recentes</small></div>
+                <div class="wf-box wf-focus">Temporizador de foco<br><small>Iniciar sessão</small></div>
+                <div class="wf-box wf-footer">Rodapé + referências</div>
+              </div>
+            </figure>
+          </section>
+
+          <section class="plan-section" id="motivacao" aria-labelledby="motivacao-titulo">
+            <p class="section-index">09 / MOTIVAÇÃO</p>
+            <h2 id="motivacao-titulo">Por que este projeto?</h2>
+            <div class="panel quote-panel">
+              <p>Escolhi este tema porque conheço os desafios de manter uma rotina de estudos organizada enquanto concilio diferentes responsabilidades. Como estudante de desenvolvimento de software, percebo a importância de ferramentas que facilitem o planejamento, ajudem a administrar prazos e incentivem a consistência.</p>
+              <p>Gostaria de transformar essa experiência em uma solução digital que ajude outros estudantes a terem mais controle sobre sua rotina acadêmica. O projeto também me permitirá aplicar os conhecimentos do curso de Fundamentos da Web Dinâmica e explorar uma ideia que poderá evoluir para uma plataforma educacional real.</p>
+            </div>
+          </section>
+
+          <section class="plan-section" id="avaliacao" aria-labelledby="avaliacao-titulo">
+            <p class="section-index">10 / REVISÃO</p>
+            <h2 id="avaliacao-titulo">Autoavaliação</h2>
+            <div class="panel review-panel">
+              <p>Revisão do documento de planejamento e da folha de estilos:</p>
+              <ul class="check-list">
+                <li><span class="check" aria-hidden="true">✓</span><span><strong>Estrutura HTML:</strong> documento HTML5 em português, hierarquia de títulos, landmarks, tabela com cabeçalhos e navegação por âncoras.</span></li>
+                <li><span class="check" aria-hidden="true">✓</span><span><strong>Acessibilidade:</strong> link para pular ao conteúdo, landmarks e nomes acessíveis conferidos na árvore do Chrome, foco visível, contraste revisado e preferência por movimento reduzido respeitada.</span></li>
+                <li><span class="check" aria-hidden="true">✓</span><span><strong>Boas práticas:</strong> CSS separado, layout responsivo, HTML sem imagens pesadas e fontes com alternativas locais.</span></li>
+                <li><span class="check" aria-hidden="true">✓</span><span><strong>SEO básico:</strong> título descritivo, idioma definido e meta descrição presente.</span></li>
+                <li><span class="check" aria-hidden="true">✓</span><span><strong>Desempenho:</strong> sem JavaScript ou imagens externas nesta página; as fontes web são o único recurso externo e têm fontes de fallback.</span></li>
+              </ul>
+              <p class="review-limit"><strong>Escopo da verificação:</strong> a página foi aberta no Chrome; foram conferidos a árvore de acessibilidade, o título, o idioma, a hierarquia de títulos, os IDs e os links internos. O contraste foi calculado para as combinações listadas. O relatório automatizado Lighthouse e a validação pelo Nu HTML Checker não foram executados nesta sessão; portanto, não há pontuação automática de desempenho, acessibilidade, boas práticas ou SEO atribuída a esta página.</p>
+            </div>
+          </section>
+
+          <section class="plan-section references" id="referencias" aria-labelledby="referencias-titulo">
+            <p class="section-index">11 / FONTES</p>
+            <h2 id="referencias-titulo">Referências</h2>
+            <ul>
+              <li><a href="https://byui-cse.github.io/wdd131-ww-course-pt/week06/project-description.html">BYU–Idaho. Descrição do Projeto — WDD 131.</a></li>
+              <li><a href="https://hocoos.com/pt/blog/o-guia-definitiva-de-cores-para-sites-escolhendo-a-paleta-perfeita-para-sua-marca-online/">Hocoos. O guia definitivo de cores para sites.</a></li>
+              <li><a href="https://www.seedprod.com/pt-br/typography-in-web-design/">Stacey Corrin. Tipografia no web design.</a></li>
+            </ul>
+            <p class="references-note">As fontes são incluídas para orientar os critérios de projeto. O conteúdo e a identidade do Studex foram definidos para esta proposta.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#inicio" aria-label="Voltar ao início do planejamento Studex"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a>
+      <p>Planejamento do site • Fundamentos da Web Dinâmica</p>
+      <a href="#referencias">Referências</a>
+    </footer>
+  </body>
+</html>
