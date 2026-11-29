@@ -40,17 +40,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const ano = document.querySelector("#copyright-year");
-  if (ano) {
-    ano.textContent = new Date().getFullYear();
+  const year = new Date().getFullYear();
+  const yearElement = document.querySelector("#ano-atual") || document.querySelector("#copyright-year");
+  if (yearElement) {
+    yearElement.textContent = year;
   }
 
-  const ultimaModificacao = document.querySelector("#last-modified");
-  if (ultimaModificacao) {
-    const dataModificacao = new Date(document.lastModified);
-    const dataValida = Number.isNaN(dataModificacao.getTime()) ? new Date() : dataModificacao;
-    ultimaModificacao.dateTime = dataValida.toISOString();
-    ultimaModificacao.textContent = dataValida.toISOString();
+  const modifiedElement = document.querySelector("#ultima-modificacao") || document.querySelector("#last-modified");
+  if (modifiedElement) {
+    const modifiedDate = new Date(document.lastModified);
+    const validDate = Number.isNaN(modifiedDate.getTime()) ? new Date() : modifiedDate;
+    const isoTimestamp = validDate.toISOString();
+    const pad = (value) => String(value).padStart(2, "0");
+    const displayTimestamp = pad(validDate.getMonth() + 1) + "/" +
+      pad(validDate.getDate()) + "/" + validDate.getFullYear() + " " +
+      pad(validDate.getHours()) + ":" + pad(validDate.getMinutes()) + ":" +
+      pad(validDate.getSeconds());
+
+    if (modifiedElement instanceof HTMLTimeElement) {
+      modifiedElement.dateTime = isoTimestamp;
+    }
+    modifiedElement.textContent = displayTimestamp;
   }
 
   const resumo = document.querySelector("#review-summary");
@@ -101,5 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ? "Obrigada por compartilhar sua avaliação!"
     : "Você já concluiu " + totalAvaliacoes + " " + (totalAvaliacoes === 1 ? "avaliação" : "avaliações") + ".";
 });
+
+
 
 
