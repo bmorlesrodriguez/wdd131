@@ -22,7 +22,20 @@
       <section class="page-intro" aria-labelledby="page-title"><p class="eyebrow">TEMPO COM INTENÇÃO</p><h1 id="page-title">Planeje com <span>tranquilidade.</span></h1><p class="lead">Veja as entregas que se aproximam e transforme um intervalo livre em uma sessão de estudo possível.</p></section>
       <div class="planning-grid">
         <section class="panel calendar-panel" aria-labelledby="agenda-title"><div class="section-heading"><div><p class="eyebrow">PRÓXIMOS SETE DIAS</p><h2 id="agenda-title">Sua agenda acadêmica</h2></div></div><div id="weekly-agenda" class="weekly-agenda" aria-live="polite"></div></section>
-        <section class="panel focus-panel" aria-labelledby="focus-title"><p class="eyebrow">SESSÃO DE FOCO</p><h2 id="focus-title">Um bloco de cada vez</h2><p class="focus-copy">Use 25 minutos para se dedicar a uma tarefa e faça uma pausa ao terminar.</p><div class="timer-face" aria-live="off"><span id="timer-display" role="timer" aria-label="25 minutos">25:00</span></div><p id="timer-status" class="timer-status" role="status" aria-live="polite">Pronto para começar.</p><div class="timer-actions"><button id="timer-toggle" class="button button-primary" type="button">Iniciar foco</button><button id="timer-reset" class="button button-secondary" type="button">Reiniciar</button></div><p class="timer-note">O temporizador funciona enquanto esta página estiver aberta.</p></section>
+        <section class="panel focus-panel" aria-labelledby="focus-title">
+          <p class="eyebrow">SESSÃO DE FOCO</p>
+          <h2 id="focus-title">Um bloco de cada vez</h2>
+          <p class="focus-copy">Concentre-se por 25 minutos. Ao terminar, o temporizador troca para uma pausa de 5 minutos.</p>
+          <p id="timer-mode-label" class="timer-mode-label">FOCO · 25 MINUTOS</p>
+          <div class="timer-face" aria-live="off"><span id="timer-display" role="timer" aria-label="25 minutos">25:00</span></div>
+          <p id="timer-status" class="timer-status" role="status" aria-live="polite" aria-atomic="true">Pronto para começar.</p>
+          <div class="timer-actions">
+            <button id="timer-toggle" class="button button-primary" type="button">Iniciar foco</button>
+            <button id="timer-reset" class="button button-secondary" type="button">Reiniciar foco</button>
+            <button id="timer-notify" class="button button-secondary" type="button">Ativar aviso no navegador</button>
+          </div>
+          <p class="timer-note">No fim de cada bloco, toca um som e aparece um aviso nesta página. O aviso do navegador é opcional.</p>
+        </section>
       </div>
       <div class="planning-tools-grid">
         <section class="panel calendar-panel" aria-labelledby="calendar-title">

@@ -49,6 +49,37 @@ let tasks = loadTasks();
 let studyPlans = loadStudyPlans();
 let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let selectedCalendarDate = localDateKey(new Date());
+let editingTaskId = null;
+
+function setAppFeedback(message, state = 'success') {
+  let feedback = document.querySelector('#form-message');
+  if (!feedback) {
+    feedback = document.querySelector('#app-feedback');
+    if (!feedback) {
+      feedback = document.createElement('p');
+      feedback.id = 'app-feedback';
+      feedback.className = 'app-feedback';
+      feedback.setAttribute('role', 'status');
+      feedback.setAttribute('aria-live', 'polite');
+      feedback.setAttribute('aria-atomic', 'true');
+      document.querySelector('main')?.prepend(feedback);
+    }
+  }
+  if (!feedback) return;
+  feedback.textContent = message;
+  if (state) feedback.dataset.state = state;
+  else delete feedback.dataset.state;
+}
+
+function markFieldError(field) {
+  field?.setAttribute('aria-invalid', 'true');
+  field?.closest('.field')?.classList.add('has-error');
+}
+
+function clearFieldError(field) {
+  field?.removeAttribute('aria-invalid');
+  field?.closest('.field')?.classList.remove('has-error');
+}
 
 function loadStudyPlans() {
   try {
@@ -68,12 +99,14 @@ function saveStudyPlans() {
   }
 }
 
-function saveTasks() {
+function saveTasks(nextTasks = tasks) {
   try {
-    localStorage.setItem(TASK_STORAGE_KEY, JSON.stringify(tasks));
+    localStorage.setItem(TASK_STORAGE_KEY, JSON.stringify(nextTasks));
+    tasks = nextTasks;
+    return true;
   } catch (error) {
-    const message = document.querySelector('#form-message');
-    if (message) message.textContent = 'Não foi possível salvar neste navegador. Verifique as configurações de armazenamento.';
+    setAppFeedback('Não foi possível salvar neste navegador. Verifique as configurações de armazenamento.', 'error');
+    return false;
   }
 }
 
@@ -141,7 +174,7 @@ function taskMarkup(task) {
     <input class="task-check" type="checkbox" data-task-complete aria-label="${statusLabel}: ${escapeHtml(task.title)}" ${checked}>
     <div class="task-content"><span class="task-title">${escapeHtml(task.title)}</span><div class="task-meta"><span>${escapeHtml(subject.shortName)}</span><span>${escapeHtml(getDueLabel(task.dueDate))}</span><span>${Number(task.estimatedMinutes) || 0} min</span><span class="event-kind ${kindClass(task)}">${kindLabel(task)}</span></div></div>
     <span class="priority ${priorityClass}">${priorityLabel(task.priority)}</span>
-    <button class="task-remove" type="button" data-action="delete" aria-label="Excluir compromisso: ${escapeHtml(task.title)}">Excluir compromisso</button>
+    <div class="task-actions"><button class="task-edit" type="button" data-action="edit" aria-label="Editar compromisso: ${escapeHtml(task.title)}">Editar</button><button class="task-remove" type="button" data-action="delete" aria-label="Excluir compromisso: ${escapeHtml(task.title)}">Excluir</button></div>
   </li>`;
 }
 
@@ -411,42 +444,111 @@ function initializeStudyNotes() {
   });
 }
 
+function setTaskFormMode(task = null) {
+  const form = document.querySelector('#task-form');
+  if (!form) return;
+  const dueInput = form.elements.namedItem('dueDate');
+  const eyebrow = document.querySelector('#form-eyebrow');
+  const heading = document.querySelector('#form-title');
+  const submit = document.querySelector('#form-submit');
+  const cancel = document.querySelector('#cancel-edit');
+
+  editingTaskId = task?.id ?? null;
+  if (task) {
+    form.elements.namedItem('title').value = task.title;
+    form.elements.namedItem('subjectId').value = task.subjectId;
+    form.elements.namedItem('dueDate').value = task.dueDate;
+    form.elements.namedItem('kind').value = task.kind ?? 'tarefa';
+    form.elements.namedItem('priority').value = task.priority ?? 'media';
+    form.elements.namedItem('estimatedMinutes').value = Number(task.estimatedMinutes) || 30;
+  } else {
+    form.reset();
+    const durationInput = form.elements.namedItem('estimatedMinutes');
+    if (durationInput) durationInput.value = '30';
+  }
+  if (dueInput) dueInput.min = task && task.dueDate < localDateKey(new Date()) ? task.dueDate : localDateKey(new Date());
+
+  if (eyebrow) eyebrow.textContent = task ? 'EDITANDO COMPROMISSO' : 'NOVO REGISTRO';
+  if (heading) heading.textContent = task ? 'Editar compromisso' : 'Adicionar compromisso';
+  if (submit) submit.innerHTML = task ? 'Salvar alterações <span aria-hidden="true">✓</span>' : 'Salvar compromisso <span aria-hidden="true">→</span>';
+  if (cancel) cancel.hidden = !task;
+  form.querySelectorAll('[aria-invalid="true"]').forEach((field) => clearFieldError(field));
+}
+
+function beginTaskEdit(task) {
+  const form = document.querySelector('#task-form');
+  if (!form) return false;
+  setTaskFormMode(task);
+  setAppFeedback(`Editando “${task.title}”. Altere os campos e salve as mudanças.`, '');
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  form.elements.namedItem('title').focus({ preventScroll: true });
+  return true;
+}
+
+function finishTaskEdit({ announce = '' } = {}) {
+  const form = document.querySelector('#task-form');
+  setTaskFormMode(null);
+  if (form) {
+    const dueInput = form.elements.namedItem('dueDate');
+    if (dueInput) dueInput.min = localDateKey(new Date());
+  }
+  const currentUrl = new URL(window.location.href);
+  if (currentUrl.searchParams.has('editar')) {
+    currentUrl.searchParams.delete('editar');
+    window.history.replaceState({}, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`);
+  }
+  if (announce) setAppFeedback(announce, '');
+}
+
 function createTaskFromForm(event) {
   event.preventDefault();
   const form = event.currentTarget;
   const formData = new FormData(form);
+  const titleInput = form.elements.namedItem('title');
+  const subjectInput = form.elements.namedItem('subjectId');
+  const dueInput = form.elements.namedItem('dueDate');
   const title = String(formData.get('title') ?? '').trim();
   const subjectId = String(formData.get('subjectId') ?? '');
   const dueDate = String(formData.get('dueDate') ?? '');
-  const message = document.querySelector('#form-message');
+  const currentTask = tasks.find((task) => task.id === editingTaskId);
   if (!title || !subjectId || !dueDate) {
-    if (message) message.textContent = 'Preencha o nome, a disciplina e a data de entrega.';
+    if (!title) markFieldError(titleInput);
+    if (!subjectId) markFieldError(subjectInput);
+    if (!dueDate) markFieldError(dueInput);
+    setAppFeedback('Preencha o nome, a disciplina e a data do compromisso.', 'error');
     return;
   }
-  if (dueDate < localDateKey(new Date())) {
-    if (message) message.textContent = 'Escolha hoje ou uma data futura para o compromisso.';
+  if (dueDate < localDateKey(new Date()) && dueDate !== currentTask?.dueDate) {
+    markFieldError(dueInput);
+    setAppFeedback('Escolha hoje ou uma data futura para o compromisso.', 'error');
     return;
   }
 
   const task = {
-    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    ...(currentTask ?? {}),
+    id: currentTask?.id ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`,
     title,
     subjectId,
     dueDate,
     kind: String(formData.get('kind') ?? 'tarefa'),
     priority: String(formData.get('priority') ?? 'media'),
     estimatedMinutes: Number(formData.get('estimatedMinutes')) || 30,
-    completed: false,
-    completedAt: ''
+    completed: currentTask?.completed ?? false,
+    completedAt: currentTask?.completedAt ?? ''
   };
-  tasks.push(task);
-  saveTasks();
-  form.reset();
-  const dueInput = document.querySelector('#task-due');
-  if (dueInput) dueInput.min = localDateKey(new Date());
-  const durationInput = document.querySelector('#task-duration');
-  if (durationInput) durationInput.value = '30';
-  if (message) message.textContent = `Compromisso “${title}” adicionado a ${getSubject(subjectId).shortName}.`;
+  const nextTasks = currentTask
+    ? tasks.map((item) => item.id === currentTask.id ? task : item)
+    : [...tasks, task];
+  if (!saveTasks(nextTasks)) return;
+
+  const wasEditing = Boolean(currentTask);
+  finishTaskEdit();
+  setAppFeedback(
+    wasEditing
+      ? `Compromisso “${title}” atualizado com sucesso.`
+      : `Compromisso “${title}” adicionado a ${getSubject(subjectId).shortName}.`,
+    'success'
+  );
   renderPage();
 }
 
@@ -455,14 +557,30 @@ function handleTaskChange(event) {
   const taskItem = event.target.closest('[data-task-id]');
   const task = tasks.find((item) => item.id === taskItem?.dataset.taskId);
   if (!task) return;
-  task.completed = event.target.checked;
-  task.completedAt = task.completed ? localDateKey(new Date()) : '';
-  saveTasks();
+  const completed = event.target.checked;
+  const nextTasks = tasks.map((item) => item.id === task.id
+    ? { ...item, completed, completedAt: completed ? localDateKey(new Date()) : '' }
+    : item);
+  if (!saveTasks(nextTasks)) {
+    event.target.checked = task.completed;
+    return;
+  }
   renderPage();
   document.querySelector(`[data-task-id="${task.id}"] .task-check`)?.focus();
 }
 
 function handleTaskClick(event) {
+  const editButton = event.target.closest('[data-action="edit"]');
+  if (editButton) {
+    const taskItem = editButton.closest('[data-task-id]');
+    const task = tasks.find((item) => item.id === taskItem?.dataset.taskId);
+    if (!task) return;
+    if (!beginTaskEdit(task)) {
+      window.location.href = `disciplinas.html?editar=${encodeURIComponent(task.id)}#nova-atividade`;
+    }
+    return;
+  }
+
   const monthButton = event.target.closest('[data-action="calendar-month"]');
   if (monthButton) {
     calendarMonth.setMonth(calendarMonth.getMonth() + Number(monthButton.dataset.step));
@@ -524,9 +642,12 @@ function handleTaskClick(event) {
   if (!deleteButton) return;
   const taskItem = deleteButton.closest('[data-task-id]');
   if (!taskItem) return;
-  tasks = tasks.filter((task) => task.id !== taskItem.dataset.taskId);
-  saveTasks();
+  const task = tasks.find((item) => item.id === taskItem.dataset.taskId);
+  if (!task || !window.confirm(`Excluir “${task.title}”? Essa ação não pode ser desfeita.`)) return;
+  const nextTasks = tasks.filter((item) => item.id !== task.id);
+  if (!saveTasks(nextTasks)) return;
   renderPage();
+  setAppFeedback(`Compromisso “${task.title}” excluído.`, 'success');
 }
 
 function renderPage() {
@@ -544,8 +665,28 @@ function initializeTaskForm() {
   const form = document.querySelector('#task-form');
   if (!form) return;
   form.addEventListener('submit', createTaskFromForm);
+  form.addEventListener('invalid', (event) => {
+    const field = event.target;
+    markFieldError(field);
+    const label = form.querySelector(`label[for="${field.id}"]`)?.textContent.replace('*', '').trim();
+    setAppFeedback(`Revise o campo ${label ? `“${label}”` : 'destacado'} antes de salvar.`, 'error');
+  }, true);
+  form.addEventListener('input', (event) => {
+    const field = event.target;
+    if (!field.matches('input, select')) return;
+    if (field.checkValidity() && (field.name !== 'title' || field.value.trim())) clearFieldError(field);
+    if (!form.querySelector('[aria-invalid="true"]')) setAppFeedback('');
+  });
+  document.querySelector('#cancel-edit')?.addEventListener('click', () => finishTaskEdit({ announce: 'Edição cancelada.' }));
   const dueInput = document.querySelector('#task-due');
   if (dueInput) dueInput.min = localDateKey(new Date());
+
+  const requestedTaskId = new URLSearchParams(window.location.search).get('editar');
+  if (requestedTaskId) {
+    const task = tasks.find((item) => item.id === requestedTaskId);
+    if (task) beginTaskEdit(task);
+    else setAppFeedback('Esse compromisso não foi encontrado. Confira a lista e tente novamente.', 'error');
+  }
 }
 
 function initializeFocusTimer() {
@@ -553,57 +694,171 @@ function initializeFocusTimer() {
   const toggle = document.querySelector('#timer-toggle');
   const reset = document.querySelector('#timer-reset');
   const status = document.querySelector('#timer-status');
-  if (!display || !toggle || !reset || !status) return;
+  const modeLabel = document.querySelector('#timer-mode-label');
+  const notificationButton = document.querySelector('#timer-notify');
+  if (!display || !toggle || !reset || !status || !modeLabel) return;
 
-  const startingSeconds = 25 * 60;
-  let remainingSeconds = startingSeconds;
+  const focusSeconds = 25 * 60;
+  const breakSeconds = 5 * 60;
+  let timerMode = 'focus';
+  let remainingSeconds = focusSeconds;
   let intervalId = null;
+  let audioContext = null;
   const face = display.closest('.timer-face');
+
+  function durationForMode() {
+    return timerMode === 'focus' ? focusSeconds : breakSeconds;
+  }
+
+  function modeName() {
+    return timerMode === 'focus' ? 'foco' : 'pausa';
+  }
+
+  function updateMode() {
+    const duration = timerMode === 'focus' ? '25 MINUTOS' : '5 MINUTOS';
+    modeLabel.textContent = `${timerMode === 'focus' ? 'FOCO' : 'PAUSA'} · ${duration}`;
+    face?.classList.toggle('is-break', timerMode === 'break');
+  }
 
   function updateDisplay() {
     const minutes = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
     const seconds = String(remainingSeconds % 60).padStart(2, '0');
+    const duration = durationForMode();
     display.textContent = `${minutes}:${seconds}`;
     display.setAttribute('aria-label', `${minutes} minutos e ${seconds} segundos`);
-    face?.style.setProperty('--progress', `${Math.round(((startingSeconds - remainingSeconds) / startingSeconds) * 100)}`);
+    face?.style.setProperty('--progress', `${Math.round(((duration - remainingSeconds) / duration) * 100)}`);
+    updateMode();
+  }
+
+  function prepareAudio() {
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextConstructor) return;
+    try {
+      audioContext ??= new AudioContextConstructor();
+      if (audioContext.state === 'suspended') void audioContext.resume().catch(() => {});
+    } catch (error) {
+      audioContext = null;
+    }
+  }
+
+  function playCompletionSound() {
+    if (!audioContext) return;
+    try {
+      const startAt = audioContext.currentTime;
+      [660, 820, 990].forEach((frequency, index) => {
+        const start = startAt + index * 0.18;
+        const oscillator = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.value = frequency;
+        volume.gain.setValueAtTime(0.001, start);
+        volume.gain.exponentialRampToValueAtTime(0.14, start + 0.025);
+        volume.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
+        oscillator.connect(volume);
+        volume.connect(audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(start + 0.21);
+      });
+    } catch (error) {
+      // O aviso visual continua disponível se o navegador bloquear o áudio.
+    }
+  }
+
+  function notifyCompletion(title, message) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    try {
+      new Notification(title, { body: message, tag: 'studex-focus-timer' });
+    } catch (error) {
+      // O navegador pode bloquear notificações fora de um contexto seguro.
+    }
   }
 
   function stopTimer(message) {
     window.clearInterval(intervalId);
     intervalId = null;
     face?.classList.remove('is-running');
-    toggle.textContent = 'Continuar foco';
+    toggle.textContent = `Continuar ${modeName()}`;
     status.textContent = message;
+  }
+
+  function completeCurrentMode() {
+    const completedMode = timerMode;
+    window.clearInterval(intervalId);
+    intervalId = null;
+    face?.classList.remove('is-running');
+    timerMode = completedMode === 'focus' ? 'break' : 'focus';
+    remainingSeconds = durationForMode();
+    toggle.textContent = `Iniciar ${modeName()}`;
+    const message = completedMode === 'focus'
+      ? 'Foco concluído. O temporizador mudou para uma pausa de 5 minutos.'
+      : 'Pausa concluída. O temporizador está pronto para um novo bloco de foco.';
+    status.textContent = message;
+    updateDisplay();
+    prepareAudio();
+    playCompletionSound();
+    notifyCompletion(completedMode === 'focus' ? 'Bloco de foco concluído' : 'Pausa concluída', message);
   }
 
   toggle.addEventListener('click', () => {
     if (intervalId !== null) {
-      stopTimer('Sessão pausada. Retome quando estiver pronto.');
+      stopTimer(`Temporizador de ${modeName()} pausado. Retome quando estiver pronto.`);
       return;
     }
-    if (remainingSeconds === 0) remainingSeconds = startingSeconds;
-    toggle.textContent = 'Pausar sessão';
+    if (remainingSeconds <= 0) remainingSeconds = durationForMode();
+    prepareAudio();
+    toggle.textContent = `Pausar ${modeName()}`;
     face?.classList.add('is-running');
-    status.textContent = 'Sessão em andamento. Concentre-se em uma tarefa.';
+    status.textContent = timerMode === 'focus'
+      ? 'Foco em andamento. Concentre-se em uma tarefa.'
+      : 'Pausa em andamento. Descanse antes do próximo bloco.';
     intervalId = window.setInterval(() => {
       remainingSeconds -= 1;
       updateDisplay();
-      if (remainingSeconds <= 0) {
-        stopTimer('Sessão concluída. Faça uma pausa antes do próximo bloco.');
-        toggle.textContent = 'Iniciar novo foco';
-      }
+      if (remainingSeconds <= 0) completeCurrentMode();
     }, 1000);
   });
 
   reset.addEventListener('click', () => {
     window.clearInterval(intervalId);
     intervalId = null;
-    remainingSeconds = startingSeconds;
-    face?.classList.remove('is-running');
+    timerMode = 'focus';
+    remainingSeconds = focusSeconds;
+    face?.classList.remove('is-running', 'is-break');
     toggle.textContent = 'Iniciar foco';
-    status.textContent = 'Pronto para começar.';
+    status.textContent = 'Foco reiniciado. Pronto para começar.';
     updateDisplay();
   });
+
+  notificationButton?.addEventListener('click', async () => {
+    if (!('Notification' in window)) {
+      status.textContent = 'Este navegador não oferece avisos no sistema. O som e o aviso nesta página continuam disponíveis.';
+      return;
+    }
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') {
+        notificationButton.textContent = 'Avisos ativados';
+        notificationButton.disabled = true;
+        status.textContent = 'Avisos do navegador ativados para o fim dos blocos.';
+      } else {
+        status.textContent = 'Os avisos do navegador não foram autorizados. O som e o aviso nesta página continuam disponíveis.';
+      }
+    } catch (error) {
+      status.textContent = 'Não foi possível ativar avisos neste navegador.';
+    }
+  });
+
+  if (notificationButton && !('Notification' in window)) {
+    notificationButton.disabled = true;
+    notificationButton.title = 'Notificações do sistema indisponíveis neste navegador.';
+  } else if (notificationButton && Notification.permission === 'granted') {
+    notificationButton.textContent = 'Avisos ativados';
+    notificationButton.disabled = true;
+  } else if (notificationButton && Notification.permission === 'denied') {
+    notificationButton.textContent = 'Avisos bloqueados';
+    notificationButton.disabled = true;
+    notificationButton.title = 'Altere a permissão de notificações nas configurações do navegador.';
+  }
   updateDisplay();
 }
 
