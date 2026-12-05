@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Planeje suas entregas acadêmicas e faça sessões de foco com o Studex.">
+    <meta name="theme-color" content="#22577a">
+    <title>Planejamento | Studex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="studex.css">
+    <script src="studex.js" defer></script>
+  </head>
+  <body data-page="planejamento">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Studex, página inicial"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a>
+      <nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Painel</a><a href="disciplinas.html">Disciplinas</a><a href="planejamento.html" aria-current="page">Planejamento</a></nav>
+    </header>
+    <main id="conteudo" class="page-shell">
+      <section class="page-intro" aria-labelledby="page-title"><p class="eyebrow">TEMPO COM INTENÇÃO</p><h1 id="page-title">Planeje com <span>tranquilidade.</span></h1><p class="lead">Veja as entregas que se aproximam e transforme um intervalo livre em uma sessão de estudo possível.</p></section>
+      <div class="planning-grid">
+        <section class="panel calendar-panel" aria-labelledby="agenda-title"><div class="section-heading"><div><p class="eyebrow">PRÓXIMOS SETE DIAS</p><h2 id="agenda-title">Sua agenda acadêmica</h2></div></div><div id="weekly-agenda" class="weekly-agenda" aria-live="polite"></div></section>
+        <section class="panel focus-panel" aria-labelledby="focus-title"><p class="eyebrow">SESSÃO DE FOCO</p><h2 id="focus-title">Um bloco de cada vez</h2><p class="focus-copy">Use 25 minutos para se dedicar a uma tarefa e faça uma pausa ao terminar.</p><div class="timer-face" aria-live="off"><span id="timer-display" role="timer" aria-label="25 minutos">25:00</span></div><p id="timer-status" class="timer-status" role="status" aria-live="polite">Pronto para começar.</p><div class="timer-actions"><button id="timer-toggle" class="button button-primary" type="button">Iniciar foco</button><button id="timer-reset" class="button button-secondary" type="button">Reiniciar</button></div><p class="timer-note">O temporizador funciona enquanto esta página estiver aberta.</p></section>
+      </div>
+      <div class="planning-tools-grid">
+        <section class="panel calendar-panel" aria-labelledby="calendar-title">
+          <div class="section-heading calendar-heading"><div><p class="eyebrow">CALENDÁRIO</p><h2 id="calendar-title">Seu mês</h2></div><div class="calendar-controls"><button class="calendar-nav" type="button" data-action="calendar-month" data-step="-1" aria-label="Mês anterior">←</button><button class="calendar-nav" type="button" data-action="calendar-month" data-step="1" aria-label="Próximo mês">→</button></div></div>
+          <p id="calendar-month-label" class="calendar-month-label"></p>
+          <div id="study-calendar" class="study-calendar" role="group" aria-label="Calendário de atividades deste mês"></div>
+          <p id="calendar-selection" class="calendar-selection" role="status" aria-live="polite"></p>
+          <div class="calendar-legend"><span><i class="legend-dot legend-task"></i>Tarefas</span><span><i class="legend-dot legend-exam"></i>Provas</span></div>
+        </section>
+        <section class="panel notes-panel" aria-labelledby="notes-title">
+          <div class="section-heading"><div><p class="eyebrow">ANOTAÇÕES</p><h2 id="notes-title">Notas de estudo</h2></div><span class="note-mark" aria-hidden="true">✳</span></div>
+          <p class="notes-help">Guarde ideias, dúvidas ou uma pequena intenção para sua próxima sessão.</p>
+          <label class="visually-hidden" for="study-notes">Suas notas de estudo</label>
+          <textarea id="study-notes" maxlength="2000" placeholder="O que você quer lembrar?" rows="8"></textarea>
+          <p id="notes-status" class="notes-status" role="status" aria-live="polite">Salvo automaticamente neste navegador.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a><p>Um espaço simples para uma rotina acadêmica mais leve.</p><a href="disciplinas.html#nova-atividade">Adicionar compromisso</a></footer>
+  </body>
+</html>

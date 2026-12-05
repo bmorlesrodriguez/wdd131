@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Organize suas disciplinas e registre atividades acadêmicas no Studex.">
+    <meta name="theme-color" content="#22577a">
+    <title>Disciplinas | Studex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="studex.css">
+    <script src="studex.js" defer></script>
+  </head>
+  <body data-page="disciplinas">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Studex, página inicial"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a>
+      <nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Painel</a><a href="disciplinas.html" aria-current="page">Disciplinas</a><a href="planejamento.html">Planejamento</a></nav>
+    </header>
+    <main id="conteudo" class="page-shell">
+      <section class="page-intro" aria-labelledby="page-title"><p class="eyebrow">ORGANIZAÇÃO ACADÊMICA</p><h1 id="page-title">Suas disciplinas, <span>em ordem.</span></h1><p class="lead">Reúna as atividades por matéria e registre cada entrega com prazo, prioridade e tempo estimado.</p></section>
+      <section id="nova-atividade" class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading"><div><p class="eyebrow">NOVO REGISTRO</p><h2 id="form-title">Adicionar compromisso</h2></div><span class="form-hint">Os campos com * são obrigatórios.</span></div>
+        <form id="task-form">
+          <div class="form-grid">
+            <div class="field field-wide"><label for="task-title">Nome do compromisso <span aria-hidden="true">*</span></label><input id="task-title" name="title" type="text" maxlength="90" autocomplete="off" placeholder="Ex.: prova de Fundamentos da Web" required></div>
+            <div class="field"><label for="task-subject">Disciplina <span aria-hidden="true">*</span></label><select id="task-subject" name="subjectId" required><option value="">Selecione uma disciplina</option><option value="wdd131">WDD 131 · Fundamentos da Web</option><option value="design">Design de interfaces</option><option value="javascript">JavaScript para a Web</option><option value="metodos">Métodos de estudo</option></select></div>
+            <div class="field"><label for="task-due">Data do compromisso <span aria-hidden="true">*</span></label><input id="task-due" name="dueDate" type="date" required></div>
+            <div class="field"><label for="task-kind">Tipo de compromisso</label><select id="task-kind" name="kind"><option value="tarefa">Tarefa</option><option value="prova">Prova</option></select></div>
+            <div class="field"><label for="task-priority">Prioridade</label><select id="task-priority" name="priority"><option value="media">Média</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select></div>
+            <div class="field"><label for="task-duration">Tempo estimado (minutos)</label><input id="task-duration" name="estimatedMinutes" type="number" min="5" max="600" step="5" value="30" inputmode="numeric"></div>
+          </div>
+          <div class="form-actions"><p id="form-message" class="form-message" role="status" aria-live="polite"></p><button class="button button-primary" type="submit">Salvar compromisso <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+      <section class="subjects-section" aria-labelledby="subjects-title"><div class="section-heading"><div><p class="eyebrow">SEU CONTEÚDO</p><h2 id="subjects-title">Atividades por disciplina</h2></div></div><div id="subject-groups" class="subject-groups" aria-live="polite"></div></section>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a><p>Um espaço simples para uma rotina acadêmica mais leve.</p><a href="planejamento.html">Planeje sua semana</a></footer>
+  </body>
+</html>

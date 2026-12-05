@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Organize sua semana acadêmica, acompanhe prazos e mantenha o foco com o Studex.">
+    <meta name="theme-color" content="#22577a">
+    <title>Painel | Studex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="studex.css">
+    <script src="studex.js" defer></script>
+  </head>
+  <body data-page="painel">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Studex, página inicial"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="index.html" aria-current="page">Painel</a>
+        <a href="disciplinas.html">Disciplinas</a>
+        <a href="planejamento.html">Planejamento</a>
+      </nav>
+    </header>
+
+    <main id="conteudo" class="page-shell">
+      <section class="welcome-section" aria-labelledby="page-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> SEU ESPAÇO DE ESTUDOS</p>
+          <p id="today-label" class="today-label">Sua semana começa com um plano claro.</p>
+          <h1 id="page-title">Estude com mais <span>clareza.</span></h1>
+          <p class="lead">Acompanhe suas prioridades, organize as disciplinas e reserve tempo para avançar no seu ritmo.</p>
+          <a class="button button-primary" href="disciplinas.html#nova-atividade">Adicionar atividade <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="welcome-art">
+          <img src="imagens/studex-estudo.svg" width="420" height="300" alt="Ilustração de uma mesa de estudos com caderno, calendário e planta" loading="lazy" decoding="async">
+          <p class="art-caption">Um passo de cada vez também é progresso.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumo da sua semana">
+        <article class="stat-card"><span class="stat-icon icon-blue" aria-hidden="true">↗</span><p>Atividades pendentes</p><strong id="pending-count">0</strong><span class="stat-note">que ainda precisam da sua atenção</span></article>
+        <article class="stat-card"><span class="stat-icon icon-green" aria-hidden="true">✓</span><p>Concluídas nesta semana</p><strong id="completed-count">0</strong><span class="stat-note">cada etapa conta</span></article>
+        <article class="stat-card progress-stat"><span class="stat-icon icon-mint" aria-hidden="true">✳</span><p>Progresso semanal</p><strong id="progress-value">0%</strong><progress id="weekly-progress" value="0" max="100" aria-label="Progresso das atividades desta semana">0%</progress><span id="progress-caption" class="stat-note">Seu plano está pronto para começar.</span></article>
+      </section>
+
+      <section class="countdown-grid" aria-label="Contagem regressiva para compromissos">
+        <article class="countdown-card countdown-overall"><span class="countdown-kicker">PRÓXIMO COMPROMISSO</span><strong id="days-until-next">—</strong><span id="next-countdown-label">Adicione uma tarefa ou prova para começar.</span></article>
+        <article class="countdown-card countdown-exam"><span class="countdown-kicker">PRÓXIMA PROVA</span><strong id="days-until-exam">—</strong><span id="exam-countdown-label">Nenhuma prova planejada.</span></article>
+        <article class="countdown-card countdown-task"><span class="countdown-kicker">PRÓXIMA TAREFA</span><strong id="days-until-task">—</strong><span id="task-countdown-label">Nenhuma tarefa planejada.</span></article>
+      </section>
+
+      <div class="weekly-overview-grid">
+        <section class="panel week-summary-panel" aria-labelledby="week-summary-title">
+          <div class="section-heading"><div><p class="eyebrow">SEU PLANO EM UMA OLHADA</p><h2 id="week-summary-title">Resumo da semana</h2></div><a class="text-link" href="planejamento.html">Abrir calendário <span aria-hidden="true">→</span></a></div>
+          <p id="week-summary-copy" class="week-summary-copy">Organize uma semana possível, no seu ritmo.</p>
+          <div id="week-summary-stats" class="week-summary-stats" aria-live="polite"></div>
+          <ul id="week-snapshot-list" class="week-snapshot-list" aria-live="polite"></ul>
+        </section>
+        <section class="panel trend-panel" aria-labelledby="trend-title">
+          <div class="section-heading"><div><p class="eyebrow">RITMO DOS PRÓXIMOS SETE DIAS</p><h2 id="trend-title">Disciplinas em alta</h2></div></div>
+          <div id="subject-trend" class="subject-trend" aria-live="polite"></div>
+          <p id="trend-note" class="trend-note"></p>
+        </section>
+      </div>
+
+      <section class="panel study-plan-panel" aria-labelledby="study-plan-title">
+        <div class="section-heading"><div><p class="eyebrow">UM PLANO PARA CADA MATÉRIA</p><h2 id="study-plan-title">Seus estudos planejados</h2></div><a class="text-link" href="disciplinas.html">Adicionar atividade <span aria-hidden="true">→</span></a></div>
+        <p class="study-plan-intro">Escolha quando quer estudar e registre cada sessão. Seus planos ficam salvos neste navegador.</p>
+        <div id="study-plans-list" class="study-plan-grid" aria-live="polite"></div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel task-panel" aria-labelledby="tasks-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">PRÓXIMOS PASSOS</p><h2 id="tasks-title">Compromissos prioritários</h2></div>
+            <a class="text-link" href="disciplinas.html">Ver disciplinas <span aria-hidden="true">→</span></a>
+          </div>
+          <ul id="task-list" class="task-list" aria-live="polite" aria-relevant="additions removals text"></ul>
+        </section>
+
+        <section class="panel subject-panel" aria-labelledby="subjects-title">
+          <div class="section-heading"><div><p class="eyebrow">VISÃO GERAL</p><h2 id="subjects-title">Suas disciplinas</h2></div></div>
+          <ul id="subject-overview" class="subject-list" aria-live="polite"></ul>
+          <a class="button button-secondary full-button" href="disciplinas.html">Organizar disciplinas</a>
+        </section>
+      </div>
+
+      <section class="panel next-panel" aria-labelledby="next-title">
+        <div class="section-heading"><div><p class="eyebrow">AGENDA</p><h2 id="next-title">O que vem a seguir</h2></div><a class="text-link" href="planejamento.html">Abrir planejamento <span aria-hidden="true">→</span></a></div>
+        <div id="next-events" class="event-strip" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a><p>Um espaço simples para uma rotina acadêmica mais leve.</p><a href="planejamento.html">Planeje sua semana</a></footer>
+  </body>
+</html>
