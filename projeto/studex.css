@@ -170,7 +170,7 @@ h2 { margin-bottom: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -
 .empty-state { padding: 1rem; border-radius: 0.7rem; background: var(--page-bg); color: var(--muted); font-size: 0.9rem; }
 .subject-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 0; border-top: 1px solid var(--line-soft); }
 .subject-list li:first-child { border-top: 0; }
-.subject-name { font-weight: 700; }
+.subject-name { font-weight: 700; overflow-wrap: anywhere; }
 .subject-count { color: var(--muted); font-size: 0.8125rem; }
 .next-panel { margin-bottom: 1rem; }
 .event-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
@@ -182,6 +182,20 @@ h2 { margin-bottom: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -
 .page-intro { padding-block: clamp(3rem, 7vw, 4.5rem) 2rem; }
 .page-intro h1 { max-width: 18ch; }
 .form-panel { margin-bottom: 2.5rem; }
+.subject-manager { margin-bottom: 1rem; }
+.subject-manager-intro { margin: -0.25rem 0 1.1rem; color: var(--muted); font-size: 0.9rem; }
+.subject-form-heading { margin-bottom: 0.75rem; }
+.subject-form-heading h3 { margin: 0; font-size: 1.1rem; }
+.subject-manager-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.optional-label { color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
+.subject-management-list { display: grid; gap: 0; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.subject-management-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--line-soft); }
+.subject-management-copy { min-width: 0; }
+.subject-management-copy h3 { margin: 0 0 0.15rem; font-family: var(--body-font); font-size: 0.95rem; overflow-wrap: anywhere; }
+.subject-management-copy p { margin: 0 0 0.25rem; color: var(--muted); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.subject-management-actions { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 0.9rem; }
+.subject-management-actions button { padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 0.15em; }
+.subject-management-actions button:hover { color: var(--forest); }
 .form-hint { color: var(--muted); font-size: 0.8125rem; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .field { display: grid; gap: 0.35rem; }
@@ -262,6 +276,7 @@ h2 { margin-bottom: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -
 .snapshot-title small { display: block; color: var(--muted); font-size: 0.8125rem; font-weight: 400; }
 .subject-trend { display: grid; gap: 1rem; padding-block: 0.5rem; }
 .trend-row-heading { display: flex; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.35rem; font-size: 0.8125rem; }
+.trend-row-heading span { overflow-wrap: anywhere; }
 .trend-row-heading strong { color: var(--muted); font-variant-numeric: tabular-nums; }
 .trend-track { height: 0.55rem; overflow: hidden; border-radius: 999px; background: var(--line-soft); }
 .trend-bar { display: block; height: 100%; min-width: 0; border-radius: inherit; transition: width 360ms ease; }
@@ -280,7 +295,7 @@ h2 { margin-bottom: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -
 .plan-color-3 { border-top: 3px solid var(--lime); }
 .study-plan-card-heading { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); align-items: start; gap: 0.65rem; }
 .plan-subject-mark { display: grid; width: 2rem; aspect-ratio: 1; place-items: center; border-radius: 0.65rem; background: var(--card); color: var(--accent); font-size: 0.8125rem; font-weight: 700; }
-.study-plan-card h3 { margin: 0 0 0.2rem; font-family: var(--heading-font); font-size: 1rem; }
+.study-plan-card h3 { margin: 0 0 0.2rem; font-family: var(--heading-font); font-size: 1rem; overflow-wrap: anywhere; }
 .study-plan-card-heading p { margin: 0; color: var(--muted); font-size: 0.8125rem; }
 .study-since { margin: 0.85rem 0; color: var(--accent); font-size: 0.8125rem; font-weight: 700; }
 .study-plan-date { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.35rem 0.7rem; }
@@ -358,6 +373,7 @@ h2 { margin-bottom: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -
   .section-heading { align-items: flex-start; }
   .section-heading > .text-link { max-width: 8rem; text-align: right; }
   .form-grid { grid-template-columns: 1fr; }
+  .subject-manager-form-grid { grid-template-columns: 1fr; }
   .field-wide { grid-column: auto; }
   .form-actions { align-items: flex-start; flex-direction: column; }
   .form-actions .button { width: 100%; }
@@ -365,6 +381,7 @@ h2 { margin-bottom: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -
   .task-item { grid-template-columns: auto minmax(0, 1fr); }
   .task-item > .priority { grid-column: 2; justify-self: start; grid-row: 2; }
   .task-remove { grid-column: 2; grid-row: 3; }
+  .subject-management-item { align-items: flex-start; flex-direction: column; }
   .week-snapshot-item { grid-template-columns: 4.2rem minmax(0, 1fr); }
   .week-snapshot-item .event-kind { grid-column: 2; }
   .calendar-empty, .calendar-day { min-height: 2.9rem; }

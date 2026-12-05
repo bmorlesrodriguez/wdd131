@@ -1,12 +1,27 @@
 const TASK_STORAGE_KEY = 'studex-tasks-v1';
+const SUBJECT_STORAGE_KEY = 'studex-subjects-v1';
 const STUDY_PLAN_STORAGE_KEY = 'studex-study-plans-v1';
 const STUDY_NOTES_STORAGE_KEY = 'studex-study-notes-v1';
-const SUBJECTS = [
+const UNASSIGNED_SUBJECT_ID = '__sem_disciplina__';
+const UNASSIGNED_SUBJECT = { id: UNASSIGNED_SUBJECT_ID, name: 'Sem disciplina', shortName: 'Sem disciplina', description: 'Compromissos mantidos após a remoção de uma disciplina.' };
+const DEFAULT_SUBJECTS = [
   { id: 'wdd131', name: 'WDD 131 · Fundamentos da Web', shortName: 'WDD 131', description: 'Princípios de HTML, CSS e JavaScript para a Web.' },
   { id: 'design', name: 'Design de interfaces', shortName: 'Design de interfaces', description: 'Hierarquia visual, acessibilidade e experiência de uso.' },
   { id: 'javascript', name: 'JavaScript para a Web', shortName: 'JavaScript', description: 'Interações, dados e atualização da interface.' },
   { id: 'metodos', name: 'Métodos de estudo', shortName: 'Métodos de estudo', description: 'Estratégias para organizar o tempo e aprender com consistência.' }
 ];
+
+function loadSubjects() {
+  try {
+    const storedSubjects = JSON.parse(localStorage.getItem(SUBJECT_STORAGE_KEY) || 'null');
+    if (Array.isArray(storedSubjects) && storedSubjects.every((subject) => subject && typeof subject.id === 'string' && typeof subject.name === 'string')) {
+      return storedSubjects.filter((subject) => subject.id !== UNASSIGNED_SUBJECT_ID);
+    }
+  } catch (error) {
+    // Usa a lista inicial se o armazenamento estiver indisponível ou inválido.
+  }
+  return DEFAULT_SUBJECTS.map((subject) => ({ ...subject }));
+}
 
 function localDateKey(date) {
   const year = date.getFullYear();
@@ -46,13 +61,15 @@ function loadTasks() {
 }
 
 let tasks = loadTasks();
+let SUBJECTS = loadSubjects();
 let studyPlans = loadStudyPlans();
 let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let selectedCalendarDate = localDateKey(new Date());
 let editingTaskId = null;
+let editingSubjectId = null;
 
-function setAppFeedback(message, state = 'success') {
-  let feedback = document.querySelector('#form-message');
+function setAppFeedback(message, state = 'success', preferredId = 'form-message') {
+  let feedback = document.getElementById(preferredId);
   if (!feedback) {
     feedback = document.querySelector('#app-feedback');
     if (!feedback) {
@@ -99,13 +116,24 @@ function saveStudyPlans() {
   }
 }
 
-function saveTasks(nextTasks = tasks) {
+function saveSubjects(nextSubjects, feedbackId = 'subject-form-message') {
+  try {
+    localStorage.setItem(SUBJECT_STORAGE_KEY, JSON.stringify(nextSubjects));
+    SUBJECTS = nextSubjects;
+    return true;
+  } catch (error) {
+    setAppFeedback('Não foi possível salvar as disciplinas neste navegador.', 'error', feedbackId);
+    return false;
+  }
+}
+
+function saveTasks(nextTasks = tasks, feedbackId = 'form-message') {
   try {
     localStorage.setItem(TASK_STORAGE_KEY, JSON.stringify(nextTasks));
     tasks = nextTasks;
     return true;
   } catch (error) {
-    setAppFeedback('Não foi possível salvar neste navegador. Verifique as configurações de armazenamento.', 'error');
+    setAppFeedback('Não foi possível salvar neste navegador. Verifique as configurações de armazenamento.', 'error', feedbackId);
     return false;
   }
 }
@@ -116,7 +144,26 @@ function escapeHtml(value) {
 }
 
 function getSubject(subjectId) {
-  return SUBJECTS.find((subject) => subject.id === subjectId) ?? { id: '', name: 'Sem disciplina', shortName: 'Sem disciplina', description: '' };
+  return SUBJECTS.find((subject) => subject.id === subjectId) ?? { ...UNASSIGNED_SUBJECT, id: subjectId || UNASSIGNED_SUBJECT_ID };
+}
+
+function subjectsForDisplay() {
+  const hasUnassignedTasks = tasks.some((task) => !SUBJECTS.some((subject) => subject.id === task.subjectId));
+  return hasUnassignedTasks ? [...SUBJECTS, UNASSIGNED_SUBJECT] : SUBJECTS;
+}
+
+function renderTaskSubjectOptions(selectedValue = '') {
+  const select = document.querySelector('#task-subject');
+  if (!select) return;
+  const knownSubjects = [...SUBJECTS];
+  const hasUnassignedTasks = tasks.some((task) => !SUBJECTS.some((subject) => subject.id === task.subjectId));
+  if (hasUnassignedTasks) knownSubjects.push(UNASSIGNED_SUBJECT);
+  const unknownIds = [...new Set(tasks.map((task) => task.subjectId).filter((id) => id && id !== UNASSIGNED_SUBJECT_ID && !SUBJECTS.some((subject) => subject.id === id)))];
+  const options = knownSubjects.map((subject) => `<option value="${escapeHtml(subject.id)}">${escapeHtml(subject.name)}</option>`);
+  unknownIds.forEach((id) => options.push(`<option value="${escapeHtml(id)}">Sem disciplina</option>`));
+  select.innerHTML = `<option value="">${SUBJECTS.length ? 'Selecione uma disciplina' : 'Adicione uma disciplina acima'}</option>${options.join('')}`;
+  if (selectedValue && [...select.options].some((option) => option.value === selectedValue)) select.value = selectedValue;
+  else select.value = '';
 }
 
 function formatDate(dateValue, options = { day: 'numeric', month: 'short' }) {
@@ -221,11 +268,12 @@ function renderDashboard() {
 
   const subjectOverview = document.querySelector('#subject-overview');
   if (subjectOverview) {
-    subjectOverview.innerHTML = SUBJECTS.map((subject) => {
+    const displaySubjects = subjectsForDisplay();
+    subjectOverview.innerHTML = displaySubjects.length ? displaySubjects.map((subject) => {
       const count = pending.filter((task) => task.subjectId === subject.id).length;
       const label = count === 1 ? 'atividade pendente' : 'atividades pendentes';
       return `<li><span class="subject-name">${escapeHtml(subject.shortName)}</span><span class="subject-count">${count} ${label}</span></li>`;
-    }).join('');
+    }).join('') : '<li class="empty-state">Adicione suas disciplinas na página Disciplinas.</li>';
   }
 
   const nextEvents = document.querySelector('#next-events');
@@ -273,17 +321,22 @@ function renderSubjectTrend() {
   const container = document.querySelector('#subject-trend');
   if (!container) return;
   const weekTasks = getWeekTasks().filter((task) => !task.completed);
-  const counts = SUBJECTS.map((subject) => ({
+  const counts = subjectsForDisplay().map((subject) => ({
     subject,
     count: weekTasks.filter((task) => task.subjectId === subject.id).length
   }));
+  const note = document.querySelector('#trend-note');
+  if (counts.length === 0) {
+    container.innerHTML = '<p class="empty-state">Adicione suas disciplinas na página Disciplinas para acompanhar o ritmo da semana.</p>';
+    if (note) note.textContent = '';
+    return;
+  }
   const maxCount = Math.max(1, ...counts.map((item) => item.count));
   container.innerHTML = counts.map((item, index) => {
     const width = Math.round((item.count / maxCount) * 100);
-    return `<div class="trend-row"><div class="trend-row-heading"><span>${escapeHtml(item.subject.shortName)}</span><strong>${item.count}</strong></div><div class="trend-track" role="img" aria-label="${item.count} compromissos de ${escapeHtml(item.subject.shortName)} nesta semana"><span class="trend-bar trend-color-${index}" style="width: ${width}%"></span></div></div>`;
+    return `<div class="trend-row"><div class="trend-row-heading"><span>${escapeHtml(item.subject.shortName)}</span><strong>${item.count}</strong></div><div class="trend-track" role="img" aria-label="${item.count} compromissos de ${escapeHtml(item.subject.shortName)} nesta semana"><span class="trend-bar trend-color-${index % 4}" style="width: ${width}%"></span></div></div>`;
   }).join('');
   const busiest = [...counts].sort((first, second) => second.count - first.count)[0];
-  const note = document.querySelector('#trend-note');
   if (note) note.textContent = busiest.count > 0 ? `${busiest.subject.shortName} concentra mais compromissos nesta semana.` : 'Sua semana ainda está aberta para novos planos.';
 }
 
@@ -328,11 +381,15 @@ function plannedStudyLabel(dateValue) {
 function renderStudyPlans() {
   const container = document.querySelector('#study-plans-list');
   if (!container) return;
+  if (SUBJECTS.length === 0) {
+    container.innerHTML = '<p class="empty-state">Adicione uma disciplina para criar um plano de estudo.</p>';
+    return;
+  }
   container.innerHTML = SUBJECTS.map((subject, index) => {
     const plan = studyPlans[subject.id] || {};
     const nextStudy = typeof plan.nextStudy === 'string' ? plan.nextStudy : '';
     const lastStudied = typeof plan.lastStudied === 'string' ? plan.lastStudied : '';
-    return `<article class="study-plan-card plan-color-${index}" data-study-subject="${subject.id}">
+    return `<article class="study-plan-card plan-color-${index % 4}" data-study-subject="${subject.id}">
       <div class="study-plan-card-heading"><span class="plan-subject-mark">${String(index + 1).padStart(2, '0')}</span><div><h3>${escapeHtml(subject.shortName)}</h3><p>${escapeHtml(subject.description)}</p></div></div>
       <p class="study-since" data-study-since>${studySinceLabel(lastStudied)}</p>
       <div class="study-plan-date"><label for="study-date-${subject.id}">Próximo estudo</label><input id="study-date-${subject.id}" type="date" data-study-date value="${escapeHtml(nextStudy)}" min="${localDateKey(new Date())}"><span data-study-plan-label>${plannedStudyLabel(nextStudy)}</span></div>
@@ -345,12 +402,163 @@ function renderStudyPlans() {
 function renderSubjectGroups() {
   const container = document.querySelector('#subject-groups');
   if (!container) return;
-  container.innerHTML = SUBJECTS.map((subject) => {
-    const subjectTasks = tasks.filter((task) => task.subjectId === subject.id).sort((first, second) => first.dueDate.localeCompare(second.dueDate));
+  const displaySubjects = subjectsForDisplay();
+  if (displaySubjects.length === 0) {
+    container.innerHTML = '<p class="empty-state">Adicione uma disciplina para começar a organizar suas atividades.</p>';
+    return;
+  }
+  container.innerHTML = displaySubjects.map((subject) => {
+    const isUnassigned = subject.id === UNASSIGNED_SUBJECT_ID;
+    const subjectTasks = tasks.filter((task) => isUnassigned
+      ? !SUBJECTS.some((savedSubject) => savedSubject.id === task.subjectId)
+      : task.subjectId === subject.id).sort((first, second) => first.dueDate.localeCompare(second.dueDate));
     const emptyMessage = 'Nenhuma atividade nesta disciplina. Use o formulário para adicionar uma.';
     const taskItems = subjectTasks.length === 0 ? `<li class="empty-state">${emptyMessage}</li>` : subjectTasks.map((task) => taskMarkup(task)).join('');
     return `<article class="panel subject-group"><div class="section-heading"><div><p class="eyebrow">${subjectTasks.length} ${subjectTasks.length === 1 ? 'ATIVIDADE' : 'ATIVIDADES'}</p><h3>${escapeHtml(subject.name)}</h3></div></div><p class="subject-description">${escapeHtml(subject.description)}</p><ul class="task-list" aria-label="Atividades de ${escapeHtml(subject.name)}">${taskItems}</ul></article>`;
   }).join('');
+}
+
+function renderSubjectManager() {
+  const container = document.querySelector('#subject-management-list');
+  if (!container) return;
+  if (SUBJECTS.length === 0) {
+    container.innerHTML = '<li class="empty-state">Nenhuma disciplina cadastrada. Use o formulário acima para adicionar a primeira.</li>';
+    return;
+  }
+  container.innerHTML = SUBJECTS.map((subject) => {
+    const taskCount = tasks.filter((task) => task.subjectId === subject.id).length;
+    const taskLabel = taskCount === 1 ? '1 compromisso' : `${taskCount} compromissos`;
+    return `<li class="subject-management-item" data-subject-id="${escapeHtml(subject.id)}">
+      <div class="subject-management-copy"><h3>${escapeHtml(subject.name)}</h3><p>${escapeHtml(subject.description || 'Sem descrição')}</p><span class="subject-count">${taskLabel}</span></div>
+      <div class="subject-management-actions"><button class="task-edit" type="button" data-action="edit-subject" aria-label="Editar disciplina: ${escapeHtml(subject.name)}">Editar</button><button class="task-remove" type="button" data-action="delete-subject" aria-label="Remover disciplina: ${escapeHtml(subject.name)}">Remover</button></div>
+    </li>`;
+  }).join('');
+}
+
+function setSubjectFormMode(subject = null) {
+  const form = document.querySelector('#subject-form');
+  if (!form) return;
+  const heading = document.querySelector('#subject-form-title');
+  const submit = document.querySelector('#subject-form-submit');
+  const cancel = document.querySelector('#cancel-subject-edit');
+  editingSubjectId = subject?.id ?? null;
+  form.reset();
+  form.elements.namedItem('name').value = subject?.name ?? '';
+  form.elements.namedItem('description').value = subject?.description ?? '';
+  if (heading) heading.textContent = subject ? 'Editar disciplina' : 'Adicionar disciplina';
+  if (submit) submit.innerHTML = subject ? 'Salvar alterações <span aria-hidden="true">✓</span>' : 'Adicionar disciplina <span aria-hidden="true">+</span>';
+  if (cancel) cancel.hidden = !subject;
+  form.querySelectorAll('[aria-invalid="true"]').forEach((field) => clearFieldError(field));
+}
+
+function beginSubjectEdit(subject) {
+  const form = document.querySelector('#subject-form');
+  if (!form) return;
+  setSubjectFormMode(subject);
+  setAppFeedback(`Editando “${subject.name}”. Salve as alterações quando terminar.`, '', 'subject-form-message');
+  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  form.elements.namedItem('name').focus({ preventScroll: true });
+}
+
+function finishSubjectEdit(announce = '') {
+  setSubjectFormMode(null);
+  if (announce) setAppFeedback(announce, '', 'subject-form-message');
+}
+
+function submitSubjectForm(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const nameField = form.elements.namedItem('name');
+  const descriptionField = form.elements.namedItem('description');
+  const name = String(nameField.value ?? '').trim();
+  const description = String(descriptionField.value ?? '').trim();
+  if (!name) {
+    markFieldError(nameField);
+    setAppFeedback('Informe o nome da disciplina.', 'error', 'subject-form-message');
+    return;
+  }
+
+  const normalizeName = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+  const duplicate = SUBJECTS.find((subject) => subject.id !== editingSubjectId && normalizeName(subject.name) === normalizeName(name));
+  if (duplicate) {
+    markFieldError(nameField);
+    setAppFeedback('Já existe uma disciplina com esse nome. Escolha outro nome.', 'error', 'subject-form-message');
+    return;
+  }
+
+  const existing = SUBJECTS.find((subject) => subject.id === editingSubjectId);
+  const subject = {
+    ...(existing ?? {}),
+    id: existing?.id ?? `subject-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    name,
+    shortName: name,
+    description
+  };
+  const nextSubjects = existing
+    ? SUBJECTS.map((item) => item.id === existing.id ? subject : item)
+    : [...SUBJECTS, subject];
+  if (!saveSubjects(nextSubjects)) return;
+
+  finishSubjectEdit();
+  renderPage();
+  renderSubjectManager();
+  setAppFeedback(
+    existing ? `Disciplina “${name}” atualizada.` : `Disciplina “${name}” adicionada.`,
+    'success',
+    'subject-form-message'
+  );
+}
+
+function removeSubject(subjectId) {
+  const subject = SUBJECTS.find((item) => item.id === subjectId);
+  if (!subject) return;
+  const subjectTasks = tasks.filter((task) => task.subjectId === subjectId);
+  const hasStudyPlan = Boolean(studyPlans[subjectId]);
+  const details = [];
+  if (subjectTasks.length > 0) {
+    details.push(`${subjectTasks.length} ${subjectTasks.length === 1 ? 'compromisso será mantido' : 'compromissos serão mantidos'} em “Sem disciplina” para você reorganizar depois.`);
+  }
+  if (hasStudyPlan) details.push('O plano de estudo associado também será removido.');
+  const confirmation = [`Remover a disciplina “${subject.name}”?`, ...details].join('\n\n');
+  if (!window.confirm(confirmation)) return;
+
+  const previousSubjects = SUBJECTS;
+  const nextSubjects = SUBJECTS.filter((item) => item.id !== subjectId);
+  const nextTasks = subjectTasks.length
+    ? tasks.map((task) => task.subjectId === subjectId ? { ...task, subjectId: UNASSIGNED_SUBJECT_ID } : task)
+    : tasks;
+  if (!saveSubjects(nextSubjects)) return;
+  if (subjectTasks.length > 0 && !saveTasks(nextTasks, 'subject-form-message')) {
+    if (!saveSubjects(previousSubjects)) SUBJECTS = previousSubjects;
+    renderPage();
+    renderSubjectManager();
+    return;
+  }
+  if (hasStudyPlan) {
+    const nextPlans = { ...studyPlans };
+    delete nextPlans[subjectId];
+    studyPlans = nextPlans;
+    saveStudyPlans();
+  }
+  if (editingSubjectId === subjectId) finishSubjectEdit();
+  renderPage();
+  renderSubjectManager();
+  setAppFeedback(`Disciplina “${subject.name}” removida.`, 'success', 'subject-form-message');
+}
+
+function initializeSubjectForm() {
+  const form = document.querySelector('#subject-form');
+  if (!form) return;
+  form.addEventListener('submit', submitSubjectForm);
+  form.addEventListener('invalid', (event) => {
+    markFieldError(event.target);
+    setAppFeedback('Revise o nome da disciplina antes de salvar.', 'error', 'subject-form-message');
+  }, true);
+  form.addEventListener('input', (event) => {
+    if (event.target.checkValidity()) clearFieldError(event.target);
+    if (!form.querySelector('[aria-invalid="true"]')) setAppFeedback('', '', 'subject-form-message');
+  });
+  document.querySelector('#cancel-subject-edit')?.addEventListener('click', () => finishSubjectEdit('Edição da disciplina cancelada.'));
 }
 
 function renderWeeklyAgenda() {
@@ -570,6 +778,21 @@ function handleTaskChange(event) {
 }
 
 function handleTaskClick(event) {
+  const editSubjectButton = event.target.closest('[data-action="edit-subject"]');
+  if (editSubjectButton) {
+    const subjectItem = editSubjectButton.closest('[data-subject-id]');
+    const subject = SUBJECTS.find((item) => item.id === subjectItem?.dataset.subjectId);
+    if (subject) beginSubjectEdit(subject);
+    return;
+  }
+
+  const deleteSubjectButton = event.target.closest('[data-action="delete-subject"]');
+  if (deleteSubjectButton) {
+    const subjectItem = deleteSubjectButton.closest('[data-subject-id]');
+    removeSubject(subjectItem?.dataset.subjectId);
+    return;
+  }
+
   const editButton = event.target.closest('[data-action="edit"]');
   if (editButton) {
     const taskItem = editButton.closest('[data-task-id]');
@@ -651,12 +874,14 @@ function handleTaskClick(event) {
 }
 
 function renderPage() {
+  renderTaskSubjectOptions(document.querySelector('#task-subject')?.value ?? '');
   renderDashboard();
   renderWeeklySummary();
   renderSubjectTrend();
   renderCountdowns();
   renderStudyPlans();
   renderSubjectGroups();
+  renderSubjectManager();
   renderWeeklyAgenda();
   renderCalendar();
 }
@@ -882,6 +1107,7 @@ function initializeRevealAnimations() {
 
 document.addEventListener('change', handleTaskChange);
 document.addEventListener('click', handleTaskClick);
+initializeSubjectForm();
 initializeTaskForm();
 initializeFocusTimer();
 initializeStudyNotes();

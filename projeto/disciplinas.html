@@ -20,12 +20,25 @@
     </header>
     <main id="conteudo" class="page-shell">
       <section class="page-intro" aria-labelledby="page-title"><p class="eyebrow">ORGANIZAÇÃO ACADÊMICA</p><h1 id="page-title">Suas disciplinas, <span>em ordem.</span></h1><p class="lead">Reúna as atividades por matéria e registre cada entrega com prazo, prioridade e tempo estimado.</p></section>
+      <section id="gerenciar-disciplinas" class="panel subject-manager" aria-labelledby="subject-manager-title">
+        <div class="section-heading"><div><p class="eyebrow">DO SEU JEITO</p><h2 id="subject-manager-title">Minhas disciplinas</h2></div></div>
+        <p class="subject-manager-intro">Adicione as matérias que fazem parte do seu curso. As alterações ficam salvas neste navegador; você pode editar ou remover cada disciplina quando precisar.</p>
+        <form id="subject-form">
+          <div class="subject-form-heading"><h3 id="subject-form-title">Adicionar disciplina</h3></div>
+          <div class="subject-manager-form-grid">
+            <div class="field"><label for="subject-name">Nome da disciplina <span aria-hidden="true">*</span></label><input id="subject-name" name="name" type="text" maxlength="70" placeholder="Ex.: Cálculo I" required></div>
+            <div class="field"><label for="subject-description">Descrição <span class="optional-label">(opcional)</span></label><input id="subject-description" name="description" type="text" maxlength="160" placeholder="Ex.: Limites, derivadas e integrais"></div>
+          </div>
+          <div class="form-actions"><p id="subject-form-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></p><div class="form-buttons"><button id="cancel-subject-edit" class="button button-secondary" type="button" hidden>Cancelar edição</button><button id="subject-form-submit" class="button button-primary" type="submit">Adicionar disciplina <span aria-hidden="true">+</span></button></div></div>
+        </form>
+        <ul id="subject-management-list" class="subject-management-list" aria-live="polite"></ul>
+      </section>
       <section id="nova-atividade" class="panel form-panel" aria-labelledby="form-title">
         <div class="section-heading"><div><p id="form-eyebrow" class="eyebrow">NOVO REGISTRO</p><h2 id="form-title">Adicionar compromisso</h2></div><span class="form-hint">Os campos com * são obrigatórios.</span></div>
         <form id="task-form">
           <div class="form-grid">
             <div class="field field-wide"><label for="task-title">Nome do compromisso <span aria-hidden="true">*</span></label><input id="task-title" name="title" type="text" maxlength="90" autocomplete="off" placeholder="Ex.: prova de Fundamentos da Web" required></div>
-            <div class="field"><label for="task-subject">Disciplina <span aria-hidden="true">*</span></label><select id="task-subject" name="subjectId" required><option value="">Selecione uma disciplina</option><option value="wdd131">WDD 131 · Fundamentos da Web</option><option value="design">Design de interfaces</option><option value="javascript">JavaScript para a Web</option><option value="metodos">Métodos de estudo</option></select></div>
+            <div class="field"><label for="task-subject">Disciplina <span aria-hidden="true">*</span></label><select id="task-subject" name="subjectId" required><option value="">Selecione uma disciplina</option></select></div>
             <div class="field"><label for="task-due">Data do compromisso <span aria-hidden="true">*</span></label><input id="task-due" name="dueDate" type="date" required></div>
             <div class="field"><label for="task-kind">Tipo de compromisso</label><select id="task-kind" name="kind"><option value="tarefa">Tarefa</option><option value="prova">Prova</option></select></div>
             <div class="field"><label for="task-priority">Prioridade</label><select id="task-priority" name="priority"><option value="media">Média</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select></div>
