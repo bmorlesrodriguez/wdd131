@@ -19,7 +19,7 @@
       <nav class="site-nav" aria-label="Navegação principal">
         <a href="index.html" aria-current="page">Painel</a>
         <a href="disciplinas.html">Disciplinas</a>
-        <a href="planejamento.html">Planejamento</a>
+        <a href="planejamento.html">Planejamento</a><a href="semana.html">Semana</a>
       </nav>
     </header>
 
@@ -32,19 +32,19 @@
           <p class="lead">Acompanhe suas prioridades, organize as disciplinas e reserve tempo para avançar no seu ritmo.</p>
           <a class="button button-primary" href="disciplinas.html#nova-atividade">Adicionar atividade <span aria-hidden="true">→</span></a>
         </div>
-        <div class="welcome-art">
+        <figure class="welcome-art">
           <img src="imagens/studex-estudo.svg" width="420" height="300" alt="Ilustração de uma mesa de estudos com caderno, calendário e planta" loading="lazy" decoding="async">
-          <p class="art-caption">Um passo de cada vez também é progresso.</p>
-        </div>
+          <figcaption class="art-caption">Um passo de cada vez também é progresso.</figcaption>
+        </figure>
       </section>
 
-      <section class="stats-grid" aria-label="Resumo da sua semana">
+      <section class="stats-grid" aria-labelledby="stats-title"><h2 id="stats-title" class="visually-hidden">Resumo da sua semana</h2>
         <article class="stat-card"><span class="stat-icon icon-blue" aria-hidden="true">↗</span><p>Atividades pendentes</p><strong id="pending-count">0</strong><span class="stat-note">que ainda precisam da sua atenção</span></article>
         <article class="stat-card"><span class="stat-icon icon-green" aria-hidden="true">✓</span><p>Concluídas nesta semana</p><strong id="completed-count">0</strong><span class="stat-note">cada etapa conta</span></article>
         <article class="stat-card progress-stat"><span class="stat-icon icon-mint" aria-hidden="true">✳</span><p>Progresso semanal</p><strong id="progress-value">0%</strong><progress id="weekly-progress" value="0" max="100" aria-label="Progresso das atividades desta semana">0%</progress><span id="progress-caption" class="stat-note">Seu plano está pronto para começar.</span></article>
       </section>
 
-      <section class="countdown-grid" aria-label="Contagem regressiva para compromissos">
+      <section class="countdown-grid" aria-labelledby="countdown-title"><h2 id="countdown-title" class="visually-hidden">Contagem regressiva para compromissos</h2>
         <article class="countdown-card countdown-overall"><span class="countdown-kicker">PRÓXIMO COMPROMISSO</span><strong id="days-until-next">—</strong><span id="next-countdown-label">Adicione uma tarefa ou prova para começar.</span></article>
         <article class="countdown-card countdown-exam"><span class="countdown-kicker">PRÓXIMA PROVA</span><strong id="days-until-exam">—</strong><span id="exam-countdown-label">Nenhuma prova planejada.</span></article>
         <article class="countdown-card countdown-task"><span class="countdown-kicker">PRÓXIMA TAREFA</span><strong id="days-until-task">—</strong><span id="task-countdown-label">Nenhuma tarefa planejada.</span></article>
@@ -68,6 +68,7 @@
         <div class="section-heading"><div><p class="eyebrow">UM PLANO PARA CADA MATÉRIA</p><h2 id="study-plan-title">Seus estudos planejados</h2></div><a class="text-link" href="disciplinas.html">Adicionar atividade <span aria-hidden="true">→</span></a></div>
         <p class="study-plan-intro">Escolha quando quer estudar e registre cada sessão. Seus planos ficam salvos neste navegador.</p>
         <div id="study-plans-list" class="study-plan-grid" aria-live="polite"></div>
+        <p id="study-plan-storage-status" class="notes-status" role="status" aria-live="polite"></p>
       </section>
 
       <div class="dashboard-grid">

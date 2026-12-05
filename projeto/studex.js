@@ -141,7 +141,7 @@ function taskMarkup(task) {
     <input class="task-check" type="checkbox" data-task-complete aria-label="${statusLabel}: ${escapeHtml(task.title)}" ${checked}>
     <div class="task-content"><span class="task-title">${escapeHtml(task.title)}</span><div class="task-meta"><span>${escapeHtml(subject.shortName)}</span><span>${escapeHtml(getDueLabel(task.dueDate))}</span><span>${Number(task.estimatedMinutes) || 0} min</span><span class="event-kind ${kindClass(task)}">${kindLabel(task)}</span></div></div>
     <span class="priority ${priorityClass}">${priorityLabel(task.priority)}</span>
-    <button class="task-remove" type="button" data-action="delete">Excluir compromisso</button>
+    <button class="task-remove" type="button" data-action="delete" aria-label="Excluir compromisso: ${escapeHtml(task.title)}">Excluir compromisso</button>
   </li>`;
 }
 
@@ -289,7 +289,7 @@ function plannedStudyLabel(dateValue) {
   if (!dateValue) return 'Escolha uma data para planejar';
   const days = dayDistance(localDateKey(new Date()), dateValue);
   if (days < 0) return `Plano passou há ${Math.abs(days)} ${Math.abs(days) === 1 ? 'dia' : 'dias'}`;
-  return `Estudo ${countdownText(days)}`;
+  return `Estudo ${countdownText(days).toLowerCase()}`;
 }
 
 function renderStudyPlans() {
@@ -373,7 +373,9 @@ function renderCalendar() {
     const classes = ['calendar-day'];
     if (dateValue === today) classes.push('is-today');
     if (dateValue === selectedCalendarDate) classes.push('is-selected');
-    const markerMarkup = `${taskEvents ? '<i class="calendar-event-mark mark-task"></i>' : ''}${examEvents ? '<i class="calendar-event-mark mark-exam"></i>' : ''}`;
+    if (taskEvents) classes.push('has-task');
+    if (examEvents) classes.push('has-exam');
+    const markerMarkup = `${taskEvents ? '<span class="calendar-event-mark mark-task"></span>' : ''}${examEvents ? '<span class="calendar-event-mark mark-exam"></span>' : ''}`;
     const eventSummary = dayEvents.length ? `${dayEvents.length} compromisso${dayEvents.length === 1 ? '' : 's'}` : 'sem compromissos';
     cells.push(`<button class="${classes.join(' ')}" type="button" data-calendar-date="${dateValue}" aria-pressed="${dateValue === selectedCalendarDate}" aria-label="${dayNumber} de ${escapeHtml(monthLabel.textContent)}: ${eventSummary}"><span class="calendar-day-number">${dayNumber}</span><span class="calendar-event-markers" aria-hidden="true">${markerMarkup}</span></button>`);
   }
@@ -457,6 +459,7 @@ function handleTaskChange(event) {
   task.completedAt = task.completed ? localDateKey(new Date()) : '';
   saveTasks();
   renderPage();
+  document.querySelector(`[data-task-id="${task.id}"] .task-check`)?.focus();
 }
 
 function handleTaskClick(event) {
@@ -473,6 +476,7 @@ function handleTaskClick(event) {
   if (calendarDay) {
     selectedCalendarDate = calendarDay.dataset.calendarDate;
     renderCalendar();
+    document.querySelector(`[data-calendar-date="${selectedCalendarDate}"]`)?.focus();
     return;
   }
 
@@ -485,6 +489,7 @@ function handleTaskClick(event) {
     studyPlans[subjectId] = { ...currentPlan, lastStudied: localDateKey(new Date()) };
     saveStudyPlans();
     renderStudyPlans();
+    document.querySelector(`[data-study-subject="${subjectId}"] [data-action="study-today"]`)?.focus();
     return;
   }
 
@@ -509,6 +514,7 @@ function handleTaskClick(event) {
     saveStudyPlans();
     renderStudyPlans();
     const refreshedCard = document.querySelector(`[data-study-subject="${card.dataset.studySubject}"]`);
+    refreshedCard?.querySelector('[data-action="save-study-date"]')?.focus();
     const refreshedMessage = refreshedCard?.querySelector('[data-study-plan-message]');
     if (refreshedMessage) refreshedMessage.textContent = nextStudy ? 'Plano de estudo salvo.' : 'Data planejada removida.';
     return;
@@ -552,17 +558,20 @@ function initializeFocusTimer() {
   const startingSeconds = 25 * 60;
   let remainingSeconds = startingSeconds;
   let intervalId = null;
+  const face = display.closest('.timer-face');
 
   function updateDisplay() {
     const minutes = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
     const seconds = String(remainingSeconds % 60).padStart(2, '0');
     display.textContent = `${minutes}:${seconds}`;
     display.setAttribute('aria-label', `${minutes} minutos e ${seconds} segundos`);
+    face?.style.setProperty('--progress', `${Math.round(((startingSeconds - remainingSeconds) / startingSeconds) * 100)}`);
   }
 
   function stopTimer(message) {
     window.clearInterval(intervalId);
     intervalId = null;
+    face?.classList.remove('is-running');
     toggle.textContent = 'Continuar foco';
     status.textContent = message;
   }
@@ -574,6 +583,7 @@ function initializeFocusTimer() {
     }
     if (remainingSeconds === 0) remainingSeconds = startingSeconds;
     toggle.textContent = 'Pausar sessão';
+    face?.classList.add('is-running');
     status.textContent = 'Sessão em andamento. Concentre-se em uma tarefa.';
     intervalId = window.setInterval(() => {
       remainingSeconds -= 1;
@@ -589,6 +599,7 @@ function initializeFocusTimer() {
     window.clearInterval(intervalId);
     intervalId = null;
     remainingSeconds = startingSeconds;
+    face?.classList.remove('is-running');
     toggle.textContent = 'Iniciar foco';
     status.textContent = 'Pronto para começar.';
     updateDisplay();
@@ -596,9 +607,28 @@ function initializeFocusTimer() {
   updateDisplay();
 }
 
+function initializeRevealAnimations() {
+  if (!('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('.panel, .stat-card, .countdown-card, .page-intro');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  document.documentElement.classList.add('js');
+  targets.forEach((target, index) => {
+    target.classList.add('reveal');
+    target.style.setProperty('--reveal-delay', `${(index % 3) * 90}ms`);
+    observer.observe(target);
+  });
+}
+
 document.addEventListener('change', handleTaskChange);
 document.addEventListener('click', handleTaskClick);
 initializeTaskForm();
 initializeFocusTimer();
 initializeStudyNotes();
+initializeRevealAnimations();
 renderPage();

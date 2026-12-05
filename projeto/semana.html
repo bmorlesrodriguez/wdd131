@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Veja o resumo, o ritmo das disciplinas, o calendário, o planejador e o temporizador da sua semana de estudos.">
+    <meta name="theme-color" content="#22577a">
+    <title>Semana em foco | Studex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="studex.css">
+    <script src="studex.js" defer></script>
+  </head>
+  <body data-page="semana">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Studex, página inicial"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a>
+      <nav class="site-nav" aria-label="Navegação principal"><a href="index.html">Painel</a><a href="disciplinas.html">Disciplinas</a><a href="planejamento.html">Planejamento</a><a href="semana.html" aria-current="page">Semana</a></nav>
+    </header>
+    <main id="conteudo" class="page-shell">
+      <section class="page-intro" aria-labelledby="page-title"><p class="eyebrow">SEMANA EM FOCO</p><h1 id="page-title">Sua semana, <span>em movimento.</span></h1><p class="lead">Resumo, ritmo das disciplinas, planos de estudo, calendário e foco reunidos em um só lugar.</p></section>
+      <div class="weekly-overview-grid">
+        <section class="panel week-summary-panel" aria-labelledby="week-summary-title">
+          <div class="section-heading"><div><p class="eyebrow">SEU PLANO EM UMA OLHADA</p><h2 id="week-summary-title">Resumo da semana</h2></div></div>
+          <p id="week-summary-copy" class="week-summary-copy">Organize uma semana possível, no seu ritmo.</p>
+          <div id="week-summary-stats" class="week-summary-stats" aria-live="polite"></div>
+          <ul id="week-snapshot-list" class="week-snapshot-list" aria-live="polite"></ul>
+        </section>
+        <section class="panel trend-panel" aria-labelledby="trend-title">
+          <div class="section-heading"><div><p class="eyebrow">RITMO DOS PRÓXIMOS SETE DIAS</p><h2 id="trend-title">Disciplinas em alta</h2></div></div>
+          <div id="subject-trend" class="subject-trend" aria-live="polite"></div>
+          <p id="trend-note" class="trend-note"></p>
+        </section>
+      </div>
+      <section class="panel study-plan-panel" aria-labelledby="study-plan-title">
+        <div class="section-heading"><div><p class="eyebrow">UM PLANO PARA CADA MATÉRIA</p><h2 id="study-plan-title">Planejador de estudos</h2></div></div>
+        <p class="study-plan-intro">Escolha quando quer estudar e registre cada sessão. Seus planos ficam salvos neste navegador.</p>
+        <div id="study-plans-list" class="study-plan-grid" aria-live="polite"></div>
+        <p id="study-plan-storage-status" class="notes-status" role="status" aria-live="polite"></p>
+      </section>
+      <div class="planning-tools-grid">
+        <section class="panel calendar-panel" aria-labelledby="calendar-title">
+          <div class="section-heading calendar-heading"><div><p class="eyebrow">CALENDÁRIO</p><h2 id="calendar-title">Seu mês</h2></div><div class="calendar-controls"><button class="calendar-nav" type="button" data-action="calendar-month" data-step="-1" aria-label="Mês anterior">←</button><button class="calendar-nav" type="button" data-action="calendar-month" data-step="1" aria-label="Próximo mês">→</button></div></div>
+          <p id="calendar-month-label" class="calendar-month-label"></p>
+          <div id="study-calendar" class="study-calendar" role="group" aria-label="Calendário de atividades deste mês"></div>
+          <p id="calendar-selection" class="calendar-selection" role="status" aria-live="polite"></p>
+          <div class="calendar-legend"><span><span class="legend-dot legend-task" aria-hidden="true"></span>Tarefas</span><span><span class="legend-dot legend-exam" aria-hidden="true"></span>Provas</span></div>
+        </section>
+        <section class="panel focus-panel" aria-labelledby="focus-title"><p class="eyebrow">SESSÃO DE FOCO</p><h2 id="focus-title">Um bloco de cada vez</h2><p class="focus-copy">Use 25 minutos para se dedicar a uma tarefa e faça uma pausa ao terminar.</p><div class="timer-face" aria-live="off"><span id="timer-display" role="timer" aria-label="25 minutos">25:00</span></div><p id="timer-status" class="timer-status" role="status" aria-live="polite">Pronto para começar.</p><div class="timer-actions"><button id="timer-toggle" class="button button-primary" type="button">Iniciar foco</button><button id="timer-reset" class="button button-secondary" type="button">Reiniciar</button></div><p class="timer-note">O temporizador funciona enquanto esta página estiver aberta.</p></section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span>studex<span class="brand-period">.</span></span></a><p>Um espaço simples para uma rotina acadêmica mais leve.</p><a href="disciplinas.html#nova-atividade">Adicionar compromisso</a></footer>
+  </body>
+</html>
